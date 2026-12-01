@@ -1,0 +1,365 @@
+{
+  "contract": 8,
+  "source": "github",
+  "org": "zUrp-Astronomics",
+  "read": "GitHub (zUrp-Astronomics, authenticated)",
+  "products": [
+    {
+      "slug": "basilisk",
+      "origin": "repository Basilisk",
+      "name": "Basilisk",
+      "section": "gadgets",
+      "status": "released",
+      "tagline": "Focus et diaphragme des objectifs Sony E sur caméra astro. Un câble USB-C.",
+      "slogan": "Bend the glass to your will",
+      "category": "Adapter",
+      "description": [
+        "Dix-huit millimètres de la monture au capteur. Basilisk y case contacts, contrôleur et USB autour de la caméra astro, et pilote focus et diaphragme depuis Ekos/INDI ou ASCOM.",
+        "Une carte sur mesure, un boîtier imprimé, un fût Meike. À partir de Pinefeat, avec les fichiers de fabrication, le firmware et une référence E-mount dans le dépôt."
+      ],
+      "basedOn": "Pinefeat",
+      "posterAlt": "Affiche Basilisk sur plaque crème usée : un serpent mécanique aux épines vertes, crocs sortis devant la pleine lune et des plans techniques.",
+      "accent": "#05b40e",
+      "repo": "https://github.com/zUrp-Astronomics/Basilisk",
+      "release": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-10-20T01:51:54.000Z"
+      },
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": {
+        "tag": "v1.0.0",
+        "publishedAt": "2026-10-20T01:51:54.000Z",
+        "files": [
+          {
+            "kind": "bench",
+            "name": "basilisk_v1.0.0_bench.html",
+            "size": 72745,
+            "url": "https://github.com/zUrp-Astronomics/Basilisk/releases/download/v1.0.0/basilisk_v1.0.0_bench.html",
+            "sha256": "f0cb153025006c1c8d0b7dfabd20671863770bbeada74fd7e3151e5b903994a1",
+            "published": true
+          },
+          {
+            "kind": "esp-image",
+            "name": "basilisk_v1.0.0_esp32c3.bin",
+            "size": 352992,
+            "url": "https://github.com/zUrp-Astronomics/Basilisk/releases/download/v1.0.0/basilisk_v1.0.0_esp32c3.bin",
+            "sha256": "af8293f841a15af1ef51365174008567e3f9ca3f4335f52a0939aaaf57033276",
+            "published": true
+          },
+          {
+            "kind": "esp-manifest",
+            "name": "manifest.json",
+            "size": 263,
+            "url": "https://github.com/zUrp-Astronomics/Basilisk/releases/download/v1.0.0/manifest.json",
+            "sha256": "b09f25d8845900af78390b2fdf06353d9008066a65ad8ba69b5dd0f8211611e2",
+            "published": true
+          }
+        ]
+      },
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": {
+        "tabs": [
+          {
+            "id": "assembly",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/assembly.en.md",
+                "markdown": "\n## Les pièces sur l'établi\n\n| Pièce | Source |\n|---|---|\n| Carte Basilisk v1.0 et composants | [Dossier de fabrication](../../1_Board/README.md) |\n| Boîtier, parties haute et basse | [3MF du boîtier](../../3_3D-Models/Basilisk_v1.0_enclosure.3mf) |\n| Entourage USB | [3MF USB](../../3_3D-Models/Basilisk_v1.0_USB.3mf) |\n| Fût métallique mâle, vis et loquet | Un demi-kit de bagues Meike MK-S-AF3A 10/16 mm |\n| Fixation de la caméra | Trois vis M2.5×12 |\n| Caméra | Un modèle indiqué dans [La bête](overview.fr.md) |\n\nLa [nomenclature mécanique](../../2_Hardware/Basilisk_v1.0_BoM.csv) est distincte de celle de la carte. L'[assemblage STEP](../../2_Hardware/Basilisk_v1.0_enclosure.step) contient les pièces du boîtier à adapter.\n\n## Commander la carte\n\nUtiliser les Gerber, BoM et fichiers de placement du dossier de fabrication. Les paramètres sont **2 couches, épaisseur 1,0 mm, cuivre 1 oz, masque noir, sérigraphie blanche, HASL RoHS**. L'assemblage se fait sur la face supérieure uniquement. P1–P10 sont dix pogo pins individuels ; CN2 n'est pas monté comme connecteur séparé.\n\nL'assemblage JLCPCB est la voie documentée. À la main, il faut souder un microcontrôleur QFN, des passifs 0402 et de petits composants de puissance à pad exposé.\n\n## Imprimer et ajuster\n\nPour les parties structurelles haute et basse, **le PC-CF est le matériau utilisé et validé sur les pièces du projet**. Le PETG est une alternative envisagée ; ABS et ASA n'ont pas été essayés. Ne pas utiliser de PLA pour ces pièces structurelles. L'entourage USB est en PETG transparent pour laisser voir la LED.\n\nVérifier l'ajustement du loquet avec votre matériau et votre imprimante : une reprise de quelques dixièmes de millimètre peut être nécessaire. Les trois vis M2.5×12 remplacent les M2.5×8 de la plaque avant de la caméra ; elles compensent la hauteur ajoutée et maintiennent des filets en prise.\n\n## État de l'assemblage\n\nL'assemblage final v1.0 avec les 3MF fournis n'a pas encore été vérifié et aucune séquence de montage pas à pas n'est validée. Les fichiers et indications de matériaux sont disponibles ; il manque encore ce dernier contrôle d'ajustement et ses photographies pour constituer un guide de reproduction complet. Aucun couple, épaisseur de cale ou ordre de serrage n'est inventé pour combler ce manque.\n\n![Boîtier Basilisk, rendu CAO de la précédente révision v1.0b](../basilisk-enclosure.webp)\n\nL'illustration montre la **v1.0b**, révision précédente ; utiliser les fichiers v1.0 liés ci-dessus.\n\nAprès vérification du montage, passer à l'[Installation](setup.fr.md).\n",
+                "images": [
+                  {
+                    "src": "../basilisk-enclosure.webp",
+                    "target": "9_Assets/basilisk-enclosure.webp"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "overview",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/overview.en.md",
+                "markdown": "\n## Dix-huit millimètres. Démerde-toi avec ça.\n\nLa monture Sony E laisse 18 mm entre la baïonnette et le capteur. Basilisk y case le fût, les contacts, le contrôleur et le port USB, en gardant de la place pour la caméra astro. Une idée discutable. Un objet très satisfaisant.\n\nIl joue le boîtier photo pour un objectif E-mount : alimentation, mise au point et diaphragme avec un seul câble USB-C. Le pilotage passe par Ekos/INDI, ASCOM ou le banc web de cette page. L'objectif fournit ses limites de mise au point ; la carte mémorise une position de référence. Aucun moteur à sangler au fût, aucune courroie à tendre.\n\n## Ce que vous construisez\n\nUn adaptateur matériel ouvert autour d'un ESP32-C3, d'une carte en anneau, d'un boîtier imprimé et du fût métallique d'une bague Meike. Le projet part de Pinefeat ; la carte, le firmware et les fichiers de fabrication sont dans ce dépôt.\n\nLe boîtier est conçu pour les caméras planétaires Player One hexagonales non refroidies : Mars-C, Mars-C II, Mars-M II, Mars 662M ; Neptune-C, Neptune-M, Neptune-C II, Neptune 664C ; Uranus-C et Uranus-M ; Saturn-C SQR et Saturn-M SQR. Les modèles refroidis sortent de cette conception. L'adaptation aux ZWO et ToupTek n'est pas établie.\n\nLe travail au banc documenté ici porte sur un Samyang AF 135 F1.8 FE et un Sony FE 24–105 mm F4 G OSS. La [référence E-mount](../../7_Docs/E-Mount/README.md) distingue les observations et les déductions concernant les autres objectifs. Décrire un protocole ne certifie pas une compatibilité.\n\n## Des pièces aux étoiles\n\n[Assemblage](assembly.fr.md) couvre la carte, les pièces imprimées et l'interface caméra. [Installation](setup.fr.md) relie le firmware à vos logiciels. [Utilisation](usage.fr.md) couvre le focus, le diaphragme, la marque et le diagnostic.\n\nLe [manuel du dépôt](../../7_Docs/MANUEL.md) détaille aussi la conception et le travail hors ligne. Les fichiers sont là pour construire, examiner et adapter. Le résultat compte ; l'atelier est le prix d'entrée.\n",
+                "images": []
+              }
+            ]
+          },
+          {
+            "id": "setup",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/setup.en.md",
+                "markdown": "\n## Firmware et première connexion\n\nLe bloc **Install** ci-dessous programme la carte par USB avec l'image complète de la release : **cette installation efface la marque de mise au point enregistrée dans la carte**. Pour une mise à jour qui la conserve, utiliser le paquet `_flash.zip` de la release et son script `flash.sh` ou `flash.cmd` ; le [manuel du dépôt](../../7_Docs/MANUEL.md) décrit cette voie hors ligne.\n\nOuvrir le **banc** de cette page, sélectionner le port USB de la carte et se connecter. Banc et firmware proviennent de la même release. Monter un objectif et attendre l'état prêt. Son identité, ses bornes de focus et sa plage d'ouverture doivent apparaître avant de commander un mouvement. Une seule application peut utiliser le port série : déconnecter le banc avant d'ouvrir le logiciel astro.\n\nPour une nuit sans réseau, télécharger auparavant le fichier `_bench.html` de la release : c'est le banc autonome. Si l'accès depuis un fichier local est refusé, servir son dossier avec `python3 -m http.server` et l'ouvrir depuis `http://localhost:8000/`. Le navigateur doit fournir Web Serial.\n\n## Ekos / INDI\n\nSélectionner **Pinefeat CEF** comme focuser et choisir le port série de la carte. Le pilote INDI standard gère le focus et le diaphragme. Celui du dépôt ajoute la marque, la relecture de l'ouverture, l'identité et le redémarrage de l'objectif, la luminosité de la LED, les bornes de focus rapportées et les propriétés du capteur.\n\nLe pilote fourni nécessite **libindi 2**. Depuis la racine du dépôt :\n\n```sh\ncmake -S 6_Driver/indi -B build/indi\ncmake --build build/indi\nsudo cmake --install build/indi\n```\n\nInstaller auparavant les outils de compilation C/C++, CMake, pkg-config et le paquet de développement libindi. L'installation va par défaut dans `/usr/local` ; conserver ce préfixe pour laisser intact le pilote de la distribution. `command -v indi_pinefeat_cef_focus` indique le binaire trouvé. Le périphérique INDI conserve le nom amont **Pinefeat EF Lens Controller**. Le réglage du débit série n'a pas d'effet sur l'USB natif.\n\nLa [référence du pilote](../../6_Driver/indi/README.md) détaille ses propriétés, sa provenance et ses séries de correctifs.\n\n## ASCOM et autres clients\n\nUtiliser le [pilote ASCOM Pinefeat](https://github.com/pinefeat/cef135) et choisir le port COM de la carte. Basilisk implémente son contrat de commandes USB.\n\nLes clients Moonlite peuvent piloter le focus et lire la température. Ce protocole rend **0 °C quand la température est inconnue** ; le banc et l'extension INDI Basilisk peuvent représenter explicitement cette absence. Pour un autre client, suivre le [contrat USB](../../7_Docs/PROTOCOL.md).\n\n## Commutateur Custom du Samyang AF 135\n\nPour ce modèle reconnu, la [tool station](../../5_App/tool_station/) permet de lire et régler les affectations M1/M2 : AF, MF ou commande du diaphragme par la bague (AP). Ce réglage réside **dans la flash de l'objectif**, contrairement à la marque de Basilisk.\n\nLe [manuel du dépôt](../../7_Docs/MANUEL.md) donne les commandes et le périmètre. L'outil demande confirmation avant d'écrire et relit le réglage. **Couper puis remettre l'alimentation de l'objectif après une lecture comme après une écriture.** Cette configuration est facultative ; le pilotage normal du focus et du diaphragme n'en a pas besoin.\n",
+                "images": []
+              }
+            ]
+          },
+          {
+            "id": "usage",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/usage.en.md",
+                "markdown": "\n## Brancher, laisser démarrer\n\nMonter l'objectif et brancher l'USB-C. Basilisk l'alimente, l'identifie, lui laisse faire son référencement puis revient à la marque enregistrée, s'il y en a une. Les commandes qui nécessitent l'objectif répondent occupé pendant le démarrage. Retirer l'objectif coupe son alimentation.\n\nPiloter le focus depuis le banc ou le logiciel astro. La plage autorisée vient de l'objectif, avec une marge de cinq pas à chaque extrémité. Il n'y a pas de calibration manuelle. Une consigne hors plage est refusée. Régler le diaphragme dans la plage annoncée ; la valeur affichée est relue sur l'objectif.\n\n## Garder une marque de focus\n\nLa marque appartient à **la carte**, associée à l'identité de l'objectif et à sa focale nominale arrondie au millimètre. Elle conserve une position et son sens d'approche. La poser à la position à retrouver ; y revenir depuis le banc ou le pilote INDI fourni. Un démarrage normal la rappelle automatiquement, avec le sens d'approche mémorisé pour reprendre le jeu mécanique.\n\nSur un objectif dont le bouton de fût est pris en charge, l'action est décidée au relâchement :\n\n| Durée de l'appui | Action |\n|---|---|\n| Moins d'une seconde | Aller à la marque |\n| Au moins 1, moins de 4 secondes | Poser la marque ici |\n| 4 secondes ou plus | Aucune action |\n\nLe bouton est utilisé uniquement à l'état prêt, sans mouvement en cours. La marque de la carte est distincte d'une éventuelle fonction de preset native de l'objectif.\n\nLors d'une récupération après perte de l'objectif ou redémarrage à chaud de la carte, Basilisk tente de retrouver la cible du mouvement interrompu, sinon la dernière position connue, pour le même objectif à la même focale. Cette information reste en mémoire, sans écriture flash ; couper l'alimentation de la carte l'efface. La récupération peut déplacer et référencer à nouveau l'objectif. Elle ne garantit pas une continuité physique du focus.\n\n## Bague et diaphragme\n\nQuand l'objectif annonce que sa bague commande le diaphragme, Basilisk traduit sa rotation en tiers de diaphragme, au maximum trois par seconde. Sur le Samyang AF 135, ce rôle dépend de l'affectation M1/M2 ; voir [Installation](setup.fr.md).\n\n## Lire la LED\n\n| Motif | Signification |\n|---|---|\n| Fixe pendant 1 s à la mise sous tension | Carte alimentée |\n| Gonflement doux toutes les 10 s | Pas d'objectif |\n| Un éclair long, puis clignotement lent et faible | Objectif détecté, démarrage |\n| Montée rapide, puis respiration lente | Prêt |\n| Scintillement rapide, puis fixe pendant 1 s | Retour à la marque, puis arrivée |\n| Impulsions courtes et rapides / longues et lentes | Position de focus croissante / décroissante |\n| Un éclair bref | Diaphragme modifié |\n| Trois éclairs / extinction progressive | Marque posée / effacée |\n| Double éclair toutes les 2 s | Nouvelle tentative après échec du démarrage ou perte de l'objectif |\n| Groupes répétés de 1 / 3 éclairs, séparés par une pause | Arrêt après perte de l'objectif / échec du référencement |\n\nLa luminosité se règle de 0 à 100 % ; zéro éteint la LED. La carte repart à 100 % après mise sous tension. Le pilote INDI fourni peut conserver le réglage dans sa configuration et le renvoyer à la connexion.\n\n## Température et humidité\n\nLe SHT40 rapporte la température locale et l'humidité relative une fois par seconde. La carte calcule aussi un point de rosée ou de givre. **Le couplage thermique du capteur à l'air, à l'objectif et à l'électronique n'est pas caractérisé** : ces valeurs ne mesurent pas la condensation sur les optiques.\n\nUne mesure absente, invalide ou vieille de plus de trois secondes est indisponible dans le banc et l'extension INDI Basilisk. Le seuil calculé est aussi indisponible à humidité nulle, au-dessus de 60 °C ou sous un point de givre de −65 °C. Moonlite a le repli distinct décrit dans [Installation](setup.fr.md).\n\nLe firmware rapporte ces valeurs ; il ne compense pas le focus et ne commande pas de chauffage. Ekos peut exploiter la propriété de température selon sa propre politique de refocalisation.\n\n## Quand la session déraille\n\nSi aucun des deux flux d'état n'arrive pendant deux secondes, la carte tente de redémarrer l'objectif. Elle s'arrête après quatre tentatives consécutives en échec. Relancer l'objectif depuis le banc ou le pilote INDI fourni, ou le retirer puis le remonter.\n\nPour un signalement exploitable, ouvrir le journal du banc, activer `LOG ON` (`LOG ALL` pour toutes les trames), reproduire l'événement et exporter le texte. Joindre `DEBUG`, la version du firmware de la carte et l'identité de l'objectif. Un défaut d'alimentation est compté dans le diagnostic ; le seul silence de la carte n'en donne pas la cause. Elle n'émet les événements du journal qu'après activation.\n\nLe [contrat USB](../../7_Docs/PROTOCOL.md) définit chaque commande, réponse et erreur. Le [manuel du dépôt](../../7_Docs/MANUEL.md) ajoute le fonctionnement hors ligne et les choix de conception.\n",
+                "images": []
+              }
+            ]
+          }
+        ],
+        "images": [
+          {
+            "source": "9_Assets/basilisk-enclosure.webp",
+            "file": "44f36fa60e7789e35d46dc93f7cca85a4531a51fca69514225a704b770c90ace.webp",
+            "size": 56168,
+            "sha256": "44f36fa60e7789e35d46dc93f7cca85a4531a51fca69514225a704b770c90ace",
+            "width": 800,
+            "height": 589
+          }
+        ]
+      },
+      "posterPath": "9_Assets/basilisk.webp",
+      "posterFile": "basilisk.webp"
+    },
+    {
+      "slug": "berserker",
+      "origin": "repository Berserker",
+      "name": "Berserker",
+      "section": "mounts",
+      "status": "wip",
+      "tagline": "A harmonic equatorial mount in the ZWO AM3 class, fully 3D printed, at half the weight — built to carry a C5 or a C6.",
+      "slogan": "Forward to the stars",
+      "category": "Mount",
+      "description": [
+        "Berserker is a state-of-the-art harmonic equatorial mount, 3D printed down to its core. Meant for heavier payloads than Kaiju — a C5 or a C6, astrographs, long focal lengths.",
+        "Open hardware all the way down — BOM, STEP, G-code."
+      ],
+      "posterAlt": "Berserker poster on a worn, chipped cream plate: an orange-plated mechanical centaur archer with antlers, glowing eyes and a mane of orange flames draws its bow and looses a laser arrow, hooves on rocky ground, in front of the full moon, orange rays and blueprint sketches, above the slogan “Forward to the stars”.",
+      "accent": "#f75404",
+      "repo": "https://github.com/zUrp-Astronomics/Berserker",
+      "release": {
+        "tag": "v0.1",
+        "publishedAt": "2026-10-11T05:56:57.000Z"
+      },
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/berserker.webp",
+      "posterFile": "berserker.webp"
+    },
+    {
+      "slug": "cyclops",
+      "origin": "repository Cyclops",
+      "name": "Cyclops",
+      "section": "cameras",
+      "status": "future",
+      "tagline": "An autonomous plate-solving finder: your visual telescope always knows where it points, with no imaging camera and no laptop.",
+      "slogan": "One eye to find them all",
+      "category": "Camera",
+      "description": [
+        "Cyclops is an autonomous astrometry finder: a Raspberry Pi Zero 2 W and an HQ camera behind a telephoto lens, riding on the tube and plate-solving the sky to know exactly where your telescope is pointing.",
+        "Based on the diofinder project. It talks to the mount and to your phone, so a purely visual telescope gets precise pointing with no imaging camera and no laptop in the field. Status: design phase."
+      ],
+      "basedOn": "diofinder",
+      "posterAlt": "Cyclops poster on a worn, chipped cream plate: a hulking mechanical giant in yellow and steel armour plates bristling with spikes, a single glowing yellow lens for an eye, looms in front of the full moon, yellow rays and blueprint sketches of itself, above the slogan “One eye to find them all”.",
+      "accent": "#fbd102",
+      "repo": "https://github.com/zUrp-Astronomics/Cyclops",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/cyclops.webp",
+      "posterFile": "cyclops.webp"
+    },
+    {
+      "slug": "kaiju",
+      "origin": "repository Kaiju",
+      "name": "Kaiju",
+      "section": "mounts",
+      "status": "wip",
+      "tagline": "An all-in-one alt-az smart telescope on an Intel N100 — a free, open-source SeeStar on steroids.",
+      "slogan": "Over-engineered by principle",
+      "category": "Mount",
+      "description": [
+        "Smart telescopes are cute: sealed plastic, a tiny sensor behind a tiny lens, and an app that tells you what you're allowed to do. Kaiju takes the same all-in-one idea and removes every limit.",
+        "A harmonic alt-az head with an Intel N100 inside — a real computer, not a toy chip — carrying a Samyang AF 135 mm f/1.8 and an APS-C camera. It's built to crush the plastic boxes, not to compete with them.",
+        "Kaiju is where the whole zUrp bestiary ends up: Maelstrom behind the glass, Basilisk driving the lens, Kraken feeding the power, Unicorn moving the axes. About 5,000 hours of astro tinkering, condensed into one machine.",
+        "Glorious and shiny, but made the low-tech way: it smells of cold coffee, solder flux and a 3D printer that hasn't cooled down in weeks. One cave we refuse to enter is grinding glass. For everything else, buying is cheating."
+      ],
+      "posterAlt": "Kaiju poster on a worn, chipped cream plate: a gold-and-steel armoured mechanical kaiju with glowing golden eyes roars in front of a pale full moon, one clawed hand thrust forward, between golden rays and blueprint sketches of itself, above the slogan “Over-engineered by principle”.",
+      "accent": "#d0913b",
+      "repo": "https://github.com/zUrp-Astronomics/Kaiju",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": {
+        "tabs": [
+          {
+            "id": "overview",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/overview.en.md",
+                "markdown": "\nSmart telescopes are cute: sealed plastic, a tiny sensor behind a tiny lens, and an app that tells\nyou what you are allowed to do. **Kaiju takes the same all-in-one idea and removes every limit.**\n\nA harmonic alt-az head with an **Intel N100** inside — a real computer, not a toy chip — carrying a\n**Samyang AF 135 mm F1.8 FE** and an **APS-C camera**. It is built to crush the plastic boxes, not to\ncompete with them.\n\n## At a glance\n\n| | |\n|---|---|\n| Head | harmonic alt-az |\n| Brain | Intel N100 |\n| Optics | Samyang AF 135 mm F1.8 FE |\n| Camera | APS-C |\n\n## The bestiary inside\n\nKaiju is where the whole zUrp bestiary ends up. About 5,000 hours of astro tinkering, condensed into\none machine.\n\n| Role | Product |\n|---|---|\n| Behind the glass | [Maelstrom](https://zurp-astronomics.github.io/maelstrom/) — cooled APS-C camera |\n| Driving the lens | [Basilisk](https://zurp-astronomics.github.io/basilisk/) — Sony E adapter |\n| Feeding the power | [Kraken](https://zurp-astronomics.github.io/kraken/) — powerbox |\n| Moving the axes | [Unicorn](https://zurp-astronomics.github.io/unicorn/) — mount controller |\n\nKaiju itself is purely mechanical: its electronics live in Unicorn.\n\n## Made the low-tech way\n\nGlorious and shiny, but it smells of cold coffee, solder flux and a 3D printer that hasn't cooled\ndown in weeks. The one cave we refuse to enter is grinding glass. For everything else, buying is\ncheating.\n\n## Status\n\nThe mechanics are being designed: nothing to assemble, set up or use yet.\n",
+                "images": []
+              }
+            ]
+          }
+        ],
+        "images": []
+      },
+      "posterPath": "9_Assets/kaiju.webp",
+      "posterFile": "kaiju.webp"
+    },
+    {
+      "slug": "kraken",
+      "origin": "repository Kraken",
+      "name": "Kraken",
+      "section": "gadgets",
+      "status": "wip",
+      "tagline": "A powerbox the size of a Raspberry Pi: 250 W in, six USB ports and six switchable power outputs for the whole imaging rig.",
+      "slogan": "Power to the people",
+      "category": "Powerbox",
+      "description": [
+        "Kraken is a small but efficient powerbox for astronomy setups. Its 85 × 56 mm board is the size of a Raspberry Pi, in a 90 × 60 × 24 mm case. Power comes in on an XT60 connector, 12 V / 20 A, 250 W max; an ESP32 sits on board, with an external temperature and humidity sensor on a jack.",
+        "Host connection: USB 3 type-B. USB ports: two USB 3 (2.5 A), three USB 2 (2.5 A) and one USB 2 (5 A). Power outputs: two 12 V / 3 A on/off DC barrels, two controllable DC barrels at 12 V / 3 A or adjustable 3–10 V / 4 A, and two controllable power-only USB ports adjustable 1–5 V / 2 A. Work in progress, not validated yet: don't build it."
+      ],
+      "posterAlt": "Kraken poster on a worn, chipped cream plate: a teal-plated mechanical kraken with a golden eye coils its riveted tentacles, lined with steel suckers, out of crashing waves in front of the full moon, teal rays and blueprint sketches, above the slogan “Power to the people”.",
+      "accent": "#0d7268",
+      "repo": "https://github.com/zUrp-Astronomics/Kraken",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/kraken.webp",
+      "posterFile": "kraken.webp"
+    },
+    {
+      "slug": "maelstrom",
+      "origin": "repository Maelstrom",
+      "name": "Maelstrom",
+      "section": "cameras",
+      "status": "wip",
+      "tagline": "A cooled APS-C astrocam built around the CCD of a Nikon D40 — for less than the price of a new CMOS camera.",
+      "slogan": "Pull the sky in",
+      "category": "Camera",
+      "description": [
+        "Maelstrom is an APS-C cooled astronomical camera, built around the CCD sensor salvaged from a Nikon D40. Based on the Cam86/Cam87 projects, which pioneered the DSLR-sensor-reborn-as-astrocam approach.",
+        "Active TEC cooling with condensation control, 16-bit ADC path, INDI driver. The only way to get an APS-C CCD astrocam for under the price of a new CMOS — cannibalize a 2006 DSLR and do the electronics yourself."
+      ],
+      "basedOn": "Cam86 / Cam87",
+      "posterAlt": "Maelstrom poster on a worn, chipped cream plate: a colossal armored steel sea serpent coils into a churning whirlpool, rows of curved blade-like fins spiralling toward a glowing blue core, in front of the full moon, with ice-blue rays and blueprint sketches, above the slogan “Pull the sky in”.",
+      "accent": "#04c8fd",
+      "repo": "https://github.com/zUrp-Astronomics/Maelstrom",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/maelstrom.webp",
+      "posterFile": "maelstrom.webp"
+    },
+    {
+      "slug": "unicorn",
+      "origin": "repository Unicorn",
+      "name": "Unicorn",
+      "section": "gadgets",
+      "status": "wip",
+      "tagline": "A complete mount controller in a Tic-Tac box: dual-axis steppers, GNSS, encoders and a Wi-Fi hand controller, on TeenAstro.",
+      "slogan": "Small but effective",
+      "category": "Controller",
+      "description": [
+        "Unicorn is a pocket-sized controller for astronomical mounts, fitting in a Tic-Tac box. Based on the TeenAstro project, adapted for minimal footprint and maximal portability.",
+        "Full-featured despite the size: dual-axis stepper control (TMC2660), integrated GNSS, encoder support, WiFi through the hand controller, INDI/ASCOM compatible. A Tic-Tac box that outperforms most commercial hand controllers."
+      ],
+      "basedOn": "TeenAstro",
+      "posterAlt": "Unicorn poster on a worn, chipped cream plate: a rearing mechanical unicorn with cream armour plates, brass gears, a spiralled violet horn, a glowing violet eye and a flowing purple mane, in front of the full moon, deep violet rays and blueprint sketches of a horse head, above the slogan “Small but effective”.",
+      "accent": "#6109aa",
+      "repo": "https://github.com/zUrp-Astronomics/Unicorn",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/unicorn.webp",
+      "posterFile": "unicorn.webp"
+    },
+    {
+      "slug": "wraith",
+      "origin": "repository Wraith",
+      "name": "Wraith",
+      "section": "future",
+      "status": "future",
+      "tagline": "An all-in-one mount controller on a Compute Module 5: mount control, imaging, plate solving and a web UI in one box.",
+      "slogan": "Ghost in the sky",
+      "category": "Controller",
+      "description": [
+        "Wraith is the future all-in-one controller: Raspberry Pi Compute Module 5 inside, full mount control stack + imaging pipeline + astrometry solver + web UI on one board.",
+        "Replaces the usual mount controller + mini PC combo with a single compact unit. Status: design phase."
+      ],
+      "posterAlt": "Wraith poster on a worn, chipped cream plate: a hooded mechanical spectre with glowing white eyes, a skeletal clawed arm and floating curved armour plates dissolves into swirling mist in front of the full moon, grey rays and blueprint sketches of its mask, above the slogan “Ghost in the sky”.",
+      "accent": "#85878a",
+      "repo": "https://github.com/zUrp-Astronomics/Wraith",
+      "release": null,
+      "license": {
+        "spdx_id": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "artifacts": null,
+      "repoFiles": {
+        "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
+      },
+      "manual": null,
+      "posterPath": "9_Assets/wraith.webp",
+      "posterFile": "wraith.webp"
+    }
+  ],
+  "problems": [],
+  "comparison": {
+    "repo": "zUrp-Astronomics/.github",
+    "file": "zurp-o-matic/snapshot.json",
+    "state": "none",
+    "products": null
+  }
+}
