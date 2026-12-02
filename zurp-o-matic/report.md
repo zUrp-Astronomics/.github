@@ -19,10 +19,9 @@ Comparison: with the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/
 
 ## Members against the README kit
 
-8 member(s) checked against the README kit — the header and the footer blocks of their README.md, their signal workflow against readme-kit/zurp-site.yml, and their CI for the line of the check of readme-kit/member-check.yml: 2 notice(s), nothing left out of the publication.
+8 member(s) checked against the README kit — the header and the footer blocks of their README.md, their signal workflow against readme-kit/zurp-site.yml, and their CI for the line of the check of readme-kit/member-check.yml: 1 notice(s), nothing left out of the publication.
 
 ### Members out of step with the README kit (the product is published)
 
 - repository Berserker: .github/workflows/zurp-site.yml differs from readme-kit/zurp-site.yml of the README kit — copy it again, as is
-- repository Cyclops: .github/workflows/zurp-site.yml differs from readme-kit/zurp-site.yml of the README kit — copy it again, as is
 
