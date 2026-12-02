@@ -3455,6 +3455,10 @@ function sharp(input2) {
 // zurp-o-matic/catalog/problems.mjs
 var KINDS = Object.freeze({
   "product-skipped": "unpublished",
+  "sheet-field-left-out": "partial",
+  "poster-left-out": "partial",
+  "sheet-field-ignored": "notice",
+  "sheet-fallback": "notice",
   "release-ignored": "partial",
   "org-left-out": "partial",
   "org-notice": "notice",
@@ -3467,7 +3471,8 @@ var KINDS = Object.freeze({
   "nature-unmet": "notice",
   "nature-unmet-blocking": "notice"
 });
-var STRICT_KINDS = Object.freeze(["product-skipped", "release-ignored", "org-left-out", "manual-left-out"]);
+var STRICT_KINDS = Object.freeze(["product-skipped", "sheet-field-left-out", "poster-left-out", "release-ignored", "org-left-out", "manual-left-out"]);
+var SHEET_KINDS = Object.freeze(["sheet-field-left-out", "poster-left-out", "sheet-field-ignored", "sheet-fallback"]);
 var NATURE_KINDS = Object.freeze(["nature-notice", "nature-unmet", "nature-unmet-blocking"]);
 var ORGANISATION_KINDS = Object.freeze(["org-left-out", "org-notice"]);
 function problem(kind, { repo, release = null, file: file2 = null, field = null, message }) {
@@ -3924,13 +3929,14 @@ var siteRoot = resolve(dirname(fileURLToPath(__engineModuleUrl)), "..");
 var KEYS = {
   "": ["org", "site", "siteRepo", "reservedSlugs", "orgReadmeRepo", "strict", "members", "vocabulary", "readmeKit", "sheetFields", "artifacts", "repoFiles", "natures", "files"],
   members: ["assets", "sheet", "manual"],
-  vocabulary: ["sections", "statuses", "manualTabs"],
+  vocabulary: ["sections", "statuses", "manualTabs", "fallbackSection", "fallbackStatus"],
   readmeKit: ["releasedStatus", "futureSection"],
   artifacts: ["kinds", "select"],
   files: ["simulator", "readmeKitTemplates", "readmeKitSiteTexts", "readmeKitSections", "readmeKitPitch", "dist", "interpretation"]
 };
 var DEFAULTS = {
   "": { strict: false, siteRepo: null, artifacts: { kinds: {}, select: [] }, repoFiles: [], natures: null, readmeKit: null },
+  vocabulary: { fallbackSection: null, fallbackStatus: null },
   readmeKit: { releasedStatus: null, futureSection: null },
   files: { interpretation: null, readmeKitTemplates: null, readmeKitSiteTexts: null, readmeKitSections: null, readmeKitPitch: null }
 };
@@ -4165,6 +4171,11 @@ function parseConfig(raw, { root, file: file2 = join(root, CONFIG_FILE) }) {
   };
   oneOf("`readmeKit.releasedStatus`", readmeKit?.releasedStatus, statuses, "`vocabulary.statuses`");
   oneOf("`readmeKit.futureSection`", readmeKit?.futureSection, sections, "`vocabulary.sections`");
+  oneOf("`vocabulary.fallbackSection`", vocabulary.fallbackSection, sections, "`vocabulary.sections`");
+  oneOf("`vocabulary.fallbackStatus`", vocabulary.fallbackStatus, statuses, "`vocabulary.statuses`");
+  if (readmeKit?.releasedStatus != null && vocabulary.fallbackStatus === readmeKit.releasedStatus) {
+    problems.push(`\`vocabulary.fallbackStatus\`: ${JSON.stringify(vocabulary.fallbackStatus)} is \`readmeKit.releasedStatus\` \u2014 a sheet whose status is not of the vocabulary is never published at the status the organisation publishes`);
+  }
   for (const k of KEYS.files) {
     if (k in files && !(isText2(files[k]) && !isAbsolute(files[k]))) problems.push(`${key("files", k)}: must be a path relative to the folder of ${CONFIG_FILE}`);
   }
@@ -4184,7 +4195,12 @@ function parseConfig(raw, { root, file: file2 = join(root, CONFIG_FILE) }) {
       sheet: `${members2.assets}/${members2.sheet}`,
       manual: `${members2.assets}/${members2.manual}`
     },
-    vocabulary: { sections: [...sections], statuses: [...statuses], manualTabs: [...manualTabs] },
+    vocabulary: {
+      sections: [...sections],
+      statuses: [...statuses],
+      manualTabs: [...manualTabs],
+      ...Object.fromEntries(["fallbackSection", "fallbackStatus"].map((k) => [k, k in vocabulary ? vocabulary[k] : DEFAULTS.vocabulary[k]]))
+    },
     readmeKit: readmeKit && Object.fromEntries(KEYS.readmeKit.map((k) => [k, k in readmeKit ? readmeKit[k] : DEFAULTS.readmeKit[k]])),
     sheetFields,
     artifacts,
@@ -24299,7 +24315,7 @@ function sheetShape({ members: { assets }, vocabulary: { sections, statuses }, s
     name: fieldSchema({ type: "text" }),
     section: v4_exports.enum(ids(sections), { error: missingOr((v) => `unknown section ${JSON.stringify(v)} (expected one of: ${sections.join(", ")})`) }),
     status: v4_exports.enum(ids(statuses), { error: missingOr((v) => `${JSON.stringify(v)} is not one of: ${statuses.join(", ")}`) }),
-    poster: posterSchema(assets),
+    poster: posterSchema(assets).optional(),
     kinds: kindsSchema(),
     // The label of the nature `custom` (natures.mjs): a non-empty text — written empty, it is ill-typed.
     custom: v4_exports.string({ error: "must be a non-empty text (the label of the nature custom)" }).trim().min(1, { error: "must be a non-empty text (the label of the nature custom)" }).optional(),
@@ -24319,19 +24335,36 @@ function issueProblems(issues) {
   }
   return [...seen.values()];
 }
+var ignoredText = (key) => Object.hasOwn(DEDUCED, key) ? `field \`${key}\`: not allowed in the sheet (${DEDUCED[key]}) \u2014 ignored, the engine's value is published` : `field \`${key}\`: unknown field \u2014 ignored, the product is published without it`;
 function readSheet(sheet, config2) {
-  if (!isMapping4(sheet)) return { problems: ["the sheet is not a YAML mapping of fields"], fields: null };
+  const notices = { ignored: [], leftOut: [], fallback: [] };
+  if (!isMapping4(sheet)) return { problems: ["the sheet is not a YAML mapping of fields"], ...notices, fields: null };
   const shape = sheetShape(config2);
   const problems = [];
-  for (const key of Object.keys(sheet)) {
-    if (Object.hasOwn(shape, key)) continue;
-    problems.push(Object.hasOwn(DEDUCED, key) ? `field \`${key}\`: not allowed in the sheet (${DEDUCED[key]})` : `field \`${key}\`: unknown field`);
+  for (const key of Object.keys(sheet)) if (!Object.hasOwn(shape, key)) notices.ignored.push({ field: key, text: ignoredText(key) });
+  const { sections, statuses, fallbackSection = null, fallbackStatus = null } = config2.vocabulary;
+  const fields = {};
+  for (const [key, schema2] of Object.entries(shape)) {
+    let value = sheet[key];
+    const fallback = key === "section" ? fallbackSection : key === "status" ? fallbackStatus : null;
+    if (fallback !== null && isText3(value) && !(key === "section" ? sections : statuses).includes(value)) {
+      const [why] = issueProblems(schema2.safeParse(value).error.issues.map((i) => ({ ...i, path: [key, ...i.path] })));
+      notices.fallback.push({ field: key, text: `${why} \u2014 published ${key === "section" ? "in the fallback section" : "at the fallback status"} \`${fallback}\`` });
+      value = fallback;
+    }
+    const parsed = schema2.safeParse(value);
+    if (parsed.success) {
+      if (parsed.data !== void 0 && !(parsed.data === null && config2.sheetFields[key]?.type === "opaque")) fields[key] = parsed.data;
+      continue;
+    }
+    const texts = issueProblems(parsed.error.issues.map((i) => ({ ...i, path: [key, ...i.path] })));
+    if (schema2.safeParse(void 0).success) {
+      notices.leftOut.push({ field: key, text: `${texts.join("; ")} \u2014 the field \`${key}\` is left out, the product is published without it` });
+    } else {
+      problems.push(...texts);
+    }
   }
-  const parsed = v4_exports.object(shape).safeParse(sheet);
-  if (!parsed.success) problems.push(...issueProblems(parsed.error.issues));
-  if (problems.length) return { problems, fields: null };
-  const fields = Object.fromEntries(Object.entries(parsed.data).filter(([k, v]) => !(v == null && config2.sheetFields[k]?.type === "opaque")));
-  return { problems, fields };
+  return { problems, ...notices, fields: problems.length ? null : fields };
 }
 
 // zurp-o-matic/catalog/read.mjs
@@ -24344,6 +24377,7 @@ var FINITE_FLOAT = new yaml.Type(yaml.types.float.tag, {
   defaultStyle: yaml.types.float.defaultStyle
 });
 var SHEET_SCHEMA = yaml.CORE_SCHEMA.extend({ implicit: [FINITE_FLOAT, yaml.types.merge] });
+var isSheet = (sheet) => sheet !== null && typeof sheet === "object" && !Array.isArray(sheet);
 var POSTER_FORMATS = /* @__PURE__ */ new Set(["png", "jpeg", "webp", "heif"]);
 function latestRelease(releases, ignored = []) {
   let best = null;
@@ -24408,26 +24442,37 @@ async function readRepoProducts(backend, { config: config2 }) {
       continue;
     }
     const slug = repoName2.toLowerCase();
-    const { problems: own2, fields } = readSheet(sheet, config2);
+    const { problems: own2, ignored: unread, leftOut, fallback, fields } = readSheet(sheet, config2);
     if (!SLUG.test(slug) || config2.reservedSlugs.includes(slug)) {
       const reserved = config2.reservedSlugs.length ? `; not ${config2.reservedSlugs.join(", ")}` : "";
       slugProblem = `repository name: slug ${JSON.stringify(slug)} cannot be a page of the site (lower-case letters, digits, - and _ only${reserved})`;
       own2.push(slugProblem);
     }
     let posterBytes = null;
-    if (sheet !== null && typeof sheet === "object" && !Array.isArray(sheet) && !own2.some((p) => p.startsWith("field `poster`"))) {
+    let posterMissing = null;
+    const named = isSheet(sheet) && typeof sheet.poster === "string" && !leftOut.some((l) => l.field === "poster");
+    if (named) {
       const path = `${assets}/${sheet.poster}`;
       posterBytes = await backend.readFile(repoName2, path);
       if (posterBytes === null) {
-        own2.push(`field \`poster\`: ${path} does not exist in the repository`);
+        posterMissing = `${path} does not exist in the repository`;
       } else {
         const bad = await posterImageProblem(posterBytes);
-        if (bad) own2.push(`field \`poster\`: ${path} ${bad}`);
+        if (bad) posterMissing = `${path} ${bad}`;
       }
+    } else if (isSheet(sheet) && sheet.poster === void 0) {
+      posterMissing = "none declared";
     }
     if (own2.length) {
       skip(own2);
       continue;
+    }
+    if (posterMissing !== null) posterBytes = null;
+    for (const [kind, list] of [["sheet-field-ignored", unread], ["sheet-field-left-out", leftOut], ["sheet-fallback", fallback]]) {
+      for (const { field, text } of list) problems.push(problem(kind, { repo: repoName2, file: sheetPath, field, message: `${where}: ${text}` }));
+    }
+    if (posterMissing !== null) {
+      problems.push(problem("poster-left-out", { repo: repoName2, file: sheetPath, field: "poster", message: `${where}: field \`poster\`: ${posterMissing} \u2014 the product is published without a poster` }));
     }
     const ignored = [];
     const releases = await backend.listReleases(repoName2);
@@ -24439,7 +24484,8 @@ async function readRepoProducts(backend, { config: config2 }) {
     const { artifacts, files: artifactFiles } = await readArtifacts(backend, repoName2, releases, config2);
     const { manual, problems: manualOwn, files: manualFiles } = await readManual(backend, repoName2, { origin }, config2);
     const { poster, ...sheetFields } = fields;
-    const ext = poster.match(POSTER_EXT)[0].toLowerCase();
+    const hasPoster = posterBytes !== null;
+    const ext = hasPoster ? poster.match(POSTER_EXT)[0].toLowerCase() : null;
     const product = {
       slug,
       origin,
@@ -24452,11 +24498,11 @@ async function readRepoProducts(backend, { config: config2 }) {
       repoFiles,
       manual,
       // The poster as the member repository holds it, the file its sheet names: the path the
-      // README header shows, relative to the repository's root.
-      posterPath: `${assets}/${poster}`,
+      // README header shows, relative to the repository's root. Null without a poster.
+      posterPath: hasPoster ? `${assets}/${poster}` : null,
       // Named after the slug, not after the sheet's file: Astro names the optimised variants after
-      // the source file (_astro/<name>.<hash>.webp).
-      posterFile: `${slug}${ext}`
+      // the source file (_astro/<name>.<hash>.webp). Null without a poster.
+      posterFile: hasPoster ? `${slug}${ext}` : null
     };
     if (interpretation) {
       const bytes = (sha2563) => {
@@ -24719,7 +24765,7 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
   const posterPath = product ? product.posterPath : [...backend.read.keys()].find((p) => p !== sheet) ?? null;
   if (posterPath !== null) {
     const bad = extensionProblem(posterPath, backend.read.get(posterPath));
-    if (bad) say("error", `${where} (${sheet}): field \`poster\`: ${posterPath} ${bad}`);
+    if (bad) say("warning", `${where} (${sheet}): field \`poster\`: ${posterPath} ${bad}${product ? " \u2014 published by the build all the same" : ""}`);
   }
   for (const image of product?.manual?.images ?? []) {
     const bad = extensionProblem(image.source, product.manualFiles.get(image.file));
@@ -24730,11 +24776,10 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
   if (!product) {
     status = `${where}: ${publishes}; its sheet is refused (below), its natures are not evaluated, nor is it compared with the README kit`;
   } else {
-    if (released === null) status = `${where}: ${publishes}: no requirement of a nature is blocking`;
-    else if (product.status === released) status = `${where}: ${publishes}, and this project is \`${product.status}\`: every requirement of its natures is blocking`;
-    else status = `${where}: ${publishes}, and this project is \`${product.status}\`: the requirements of its natures are warnings (blocking at \`${released}\`)`;
+    const project = released === null ? `${where}: ${publishes}` : `${where}: ${publishes}, and this project is \`${product.status}\``;
+    status = `${project}: what its natures get wrong or lack is said in warnings, none fails the check`;
     for (const f of evaluateNatures(product, config2.natures, released)) {
-      say(f.severity, `${where} (${findingPlace(f, config2.members)}): ${f.message}`);
+      say("warning", `${where} (${findingPlace(f, config2.members)}): ${f.message}`);
     }
     for (const message of await kitGaps({ backend, config: config2, product, kit: kitReader(kit), where })) say("warning", message);
   }
