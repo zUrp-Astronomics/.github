@@ -19,15 +19,13 @@ Comparison: with the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/
 
 ## Members against the README kit
 
-8 member(s) checked against the README kit — the header and the footer blocks of their README.md, their signal workflow against readme-kit/zurp-site.yml, and their CI for the line of the check of readme-kit/member-check.yml: 8 notice(s), nothing left out of the publication.
+8 member(s) checked against the README kit — the header and the footer blocks of their README.md, their signal workflow against readme-kit/zurp-site.yml, and their CI for the line of the check of readme-kit/member-check.yml: 6 notice(s), nothing left out of the publication.
 
 ### Members out of step with the README kit (the product is published)
 
 - repository Cyclops: .github/workflows/zurp-site.yml differs from readme-kit/zurp-site.yml of the README kit — copy it again, as is
 - repository Cyclops: .gitea/workflows/ci.yml does not hold the line of the check of the organisation — paste the line of readme-kit/member-check.yml of the README kit in it, once, as is
 - repository Cyclops, README.md: no footer block — paste readme-kit/footer.md of the README kit once, as is
-- repository Kaiju: .github/workflows/zurp-site.yml differs from readme-kit/zurp-site.yml of the README kit — copy it again, as is
-- repository Kaiju: .gitea/workflows/ci.yml does not hold the line of the check of the organisation — paste the line of readme-kit/member-check.yml of the README kit in it, once, as is
 - repository Kraken: .github/workflows/zurp-site.yml differs from readme-kit/zurp-site.yml of the README kit — copy it again, as is
 - repository Kraken: .gitea/workflows/ci.yml does not hold the line of the check of the organisation — paste the line of readme-kit/member-check.yml of the README kit in it, once, as is
 - repository Kraken, README.md: no footer block — paste readme-kit/footer.md of the README kit once, as is
