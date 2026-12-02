@@ -189,7 +189,36 @@
       "repoFiles": {
         "LICENSE-HARDWARE": "Open Community License (OCL v1.1)\n\nOCL pertains to intellectual property applied in licensor‘s product (licensed\nitem - hardware and/or software) and/or its components which is distributed as\nis under OCL, including copyright, registered design or design patent, and\n(utility) patent.\n\nAll licensor‘s copyrights, designs, and patents as far as relevant to products\nand/or its components under OCL are COMMUNITY-OPEN, as the aim of OCL is to\nallow open access to relevant community including the essential right, the\nright-to-repair, by giving users complete freedom of use, copy, modification,\nand hack, while promoting a fair competition by securing intellectual property\nrights to prevent vendor lock-in and patent trolling.\n\nNOTE that any component provided under a license incompatible with OCL and as\nsuch included in or distributed alongside the product and/or its component\nremains unaffected by OCL.\n\nAlso NOTE that OCL does not override imperative exceptions and limitations under\napplicable law.\n\nAs a non-commercial END USER\n\nYOU MAY use, copy, modify, hack the product and/or its components as you wish!\n\nYOU SHOULD support the community by sharing your creations and modifications.\n\nIf you distribute your creations, modifications, or any such derivatives YOU\nMUST do so under OCL allowing other community members to do everything that YOU\nMAY. This does not concern your creations and modifications that are not derived\nfrom the product and/or its components.\n\nAs a commercial BUSINESS USER\n\nYOU MAY use the product and modify it to your use case solely for your internal\nbusiness use (including internal production).\n\nYOU MUST NOT copy or in any way replicate the product and/or its components\nand/or its derivatives for any commercial purpose excluding your internal\nright-to-repair without obtaining a separate business license or repair license.\n\nLicensor‘s products and/or its components under OCL MUST NOT BE subject to any\nsystematic or automated text and/or data mining or other text and/or data\ncollection activity in relation to the product without explicit permission.\n\nLicensor may expand conditions of OCL distribution only by including add-on\nconditions (one or more) defined and provided in OCL repository. Any\ndistribution under OCL requires clear reference to an OCL version and applicable\nadd-on conditions and their version. Any allowed distribution of derivatives\nmust retain applicable add-on conditions.\n\nTo promote ease of understanding of OCL licensor may keep and update a database\nof products and/or its components licensed under OCL and good practice.\n\nFor practical examples of how this license applies, see the examples/\ndirectory. For available add-on conditions, see the addons/ directory.\n"
       },
-      "manual": null,
+      "manual": {
+        "tabs": [
+          {
+            "id": "overview",
+            "files": [
+              {
+                "lang": "en",
+                "file": "9_Assets/manual/overview.en.md",
+                "markdown": "\n## What Berserker is\n\nBerserker is a harmonic equatorial mount in the ZWO AM3 class, 3D printed down to its core, at half\nthe weight, and built for the payloads that make small mounts sweat: a C5 or a C6, astrographs, long\nfocal lengths. It is open hardware all the way down.\n\nThe design we are working on is on the bench and is not published yet. What the repository holds is\nthe mechanical archive of an old iteration, **v2.1**. This page tells what that archive is, why it\nis frozen, and what it is good for.\n\n![Berserker v2.1, 3D view](../berserker-v2.1-3d.webp)\n\n## What the v2.1 archive contains\n\nThe design, in [`2_Hardware/`](../../2_Hardware/):\n\n- **The Fusion 360 source** of the whole mount, `Berserker_v2.1.f3d`.\n- **The Vixen clamp** as a STEP part, with its PDF drawing.\n- **A 3D view** of the mount, the full-size original of the picture above.\n- **The mechanical bill of materials**, in plain text: the printed parts, in PETG and PC-CF; the\n  mechanics, with stepper motors, strain wave reducers, belts, pulleys and bearings; the\n  electronics, a TeenAstro Redux controller and a power-tool battery; the screws and brass inserts;\n  and an aluminium Vixen plate machined by CNC.\n\nThe printed parts, in [`3_3D-Models/`](../../3_3D-Models/): seven parts, each as a PrusaSlicer\nproject (3MF) next to the G-code it was sliced into for a Prusa MK3S.\n\n| Part | File name | Material in the G-code |\n|---|---|---|\n| base | `base` | PC |\n| lower body | `bas` | PC |\n| central body | `central` | PC |\n| left side | `gauche` | PC |\n| right side | `droite` | PC |\n| electronics enclosure | `carter-electronique` | PETG |\n| battery holder | `support-batterie` | PETG |\n\n## Why it is frozen\n\n- **It is an old iteration.** v2.1 came before the design on the bench, and it has nothing in common\n  with it: not its dimensions, not its parts, not its bill of materials.\n- **It was never validated.** Nothing in it was proven on real hardware.\n- **It is not a kit.** Do not build it. The files are kept as they were, for the record: they are not\n  corrected, updated or re-sliced.\n\n## What you can do with it\n\n- **Study it.** Open the Fusion 360 source to see how the mount was put together, read the bill of\n  materials to see what it was made of.\n- **Open the parts.** Load the STEP clamp in any CAD tool; open the 3MF projects in PrusaSlicer to see\n  each part, its orientation and its slicer settings.\n- **Reuse it.** The mechanics and 3D models are under the\n  [Open Community License v1.1](../../LICENSE-HARDWARE); everything else under the\n  [GNU GPL v3.0](../../LICENSE).\n\nThe new design will land in the repository with its first release; watch the repository to know\nwhen it does.\n",
+                "images": [
+                  {
+                    "src": "../berserker-v2.1-3d.webp",
+                    "target": "9_Assets/berserker-v2.1-3d.webp"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "images": [
+          {
+            "source": "9_Assets/berserker-v2.1-3d.webp",
+            "file": "ff4d2dedd24af70f7a00e0eef98b88798492afa45726f883a59a2246b03155c8.webp",
+            "size": 75830,
+            "sha256": "ff4d2dedd24af70f7a00e0eef98b88798492afa45726f883a59a2246b03155c8",
+            "width": 875,
+            "height": 927
+          }
+        ]
+      },
       "posterPath": "9_Assets/berserker.webp",
       "posterFile": "berserker.webp"
     },
