@@ -8,8 +8,8 @@ var __export = (target, all) => {
 };
 
 // zurp-o-matic/member-check/check.mjs
-import { existsSync as existsSync4, statSync as statSync2 } from "node:fs";
-import { basename, dirname as dirname2, resolve as resolve3 } from "node:path";
+import { existsSync as existsSync4, readFileSync as readFileSync3, statSync as statSync2 } from "node:fs";
+import { basename, dirname as dirname2, join as join3, resolve as resolve3 } from "node:path";
 import { fileURLToPath as fileURLToPath2 } from "node:url";
 import { parseArgs } from "node:util";
 
@@ -24388,26 +24388,26 @@ async function readRepoProducts(backend, { config: config2 }) {
   const interpretation = await loadInterpretation(config2);
   const products = [];
   const problems = [];
-  for (const { name: repoName, url: url2, license } of await backend.listRepos()) {
-    const raw = await backend.readFile(repoName, sheetPath);
+  for (const { name: repoName2, url: url2, license } of await backend.listRepos()) {
+    const raw = await backend.readFile(repoName2, sheetPath);
     if (raw === null) continue;
-    const where = `repository ${repoName} (${sheetPath})`;
-    const origin = `repository ${repoName}`;
+    const where = `repository ${repoName2} (${sheetPath})`;
+    const origin = `repository ${repoName2}`;
     let slugProblem = null;
     const skip = (texts) => {
       for (const text of texts) {
         const file2 = text === slugProblem ? null : sheetPath;
-        problems.push(problem("product-skipped", { repo: repoName, file: file2, field: fieldOf(text), message: `${where}: ${text}` }));
+        problems.push(problem("product-skipped", { repo: repoName2, file: file2, field: fieldOf(text), message: `${where}: ${text}` }));
       }
     };
     let sheet;
     try {
-      sheet = yaml.load(raw.toString("utf8"), { filename: `${repoName}/${sheetPath}`, schema: SHEET_SCHEMA });
+      sheet = yaml.load(raw.toString("utf8"), { filename: `${repoName2}/${sheetPath}`, schema: SHEET_SCHEMA });
     } catch (e) {
       skip([`not valid YAML \u2014 ${e.message.split("\n")[0]}`]);
       continue;
     }
-    const slug = repoName.toLowerCase();
+    const slug = repoName2.toLowerCase();
     const { problems: own2, fields } = readSheet(sheet, config2);
     if (!SLUG.test(slug) || config2.reservedSlugs.includes(slug)) {
       const reserved = config2.reservedSlugs.length ? `; not ${config2.reservedSlugs.join(", ")}` : "";
@@ -24417,7 +24417,7 @@ async function readRepoProducts(backend, { config: config2 }) {
     let posterBytes = null;
     if (sheet !== null && typeof sheet === "object" && !Array.isArray(sheet) && !own2.some((p) => p.startsWith("field `poster`"))) {
       const path = `${assets}/${sheet.poster}`;
-      posterBytes = await backend.readFile(repoName, path);
+      posterBytes = await backend.readFile(repoName2, path);
       if (posterBytes === null) {
         own2.push(`field \`poster\`: ${path} does not exist in the repository`);
       } else {
@@ -24430,14 +24430,14 @@ async function readRepoProducts(backend, { config: config2 }) {
       continue;
     }
     const ignored = [];
-    const releases = await backend.listReleases(repoName);
+    const releases = await backend.listReleases(repoName2);
     const release = latestRelease(releases, ignored);
     for (const { tag, message } of ignored) {
-      problems.push(problem("release-ignored", { repo: repoName, release: tag, field: "published_at", message: `${origin}: ${message}` }));
+      problems.push(problem("release-ignored", { repo: repoName2, release: tag, field: "published_at", message: `${origin}: ${message}` }));
     }
-    const repoFiles = await readRepoFiles(backend, repoName, config2.repoFiles);
-    const { artifacts, files: artifactFiles } = await readArtifacts(backend, repoName, releases, config2);
-    const { manual, problems: manualOwn, files: manualFiles } = await readManual(backend, repoName, { origin }, config2);
+    const repoFiles = await readRepoFiles(backend, repoName2, config2.repoFiles);
+    const { artifacts, files: artifactFiles } = await readArtifacts(backend, repoName2, releases, config2);
+    const { manual, problems: manualOwn, files: manualFiles } = await readManual(backend, repoName2, { origin }, config2);
     const { poster, ...sheetFields } = fields;
     const ext = poster.match(POSTER_EXT)[0].toLowerCase();
     const product = {
@@ -24463,17 +24463,17 @@ async function readRepoProducts(backend, { config: config2 }) {
         if (!artifactFiles.has(sha2563)) throw new Error(`zurp-o-matic: ${interpretation.file}: interpret() of ${slug} asks for the bytes of ${sha2563}, no artifact downloaded`);
         return artifactFiles.get(sha2563);
       };
-      const { problems: own3, published } = interpretProduct(interpretation, product, { repo: repoName, bytes });
+      const { problems: own3, published } = interpretProduct(interpretation, product, { repo: repoName2, bytes });
       problems.push(...own3);
       if (published) for (const file2 of artifacts?.files ?? []) file2.published = published.has(file2.name);
     }
     problems.push(...manualOwn);
     for (const f of evaluateNatures(product, config2.natures, config2.readmeKit?.releasedStatus ?? null)) {
       const message = `${origin} (${findingPlace(f, config2.members)}): ${f.message}`;
-      if (f.reason === "declaration") problems.push(problem("nature-notice", { repo: repoName, file: sheetPath, field: f.field, message }));
+      if (f.reason === "declaration") problems.push(problem("nature-notice", { repo: repoName2, file: sheetPath, field: f.field, message }));
       if (f.reason === "requirement") {
         const kind = f.severity === "error" ? "nature-unmet-blocking" : "nature-unmet";
-        problems.push(problem(kind, { repo: repoName, ...requirementWhere(f.requirement, config2.members), message }));
+        problems.push(problem(kind, { repo: repoName2, ...requirementWhere(f.requirement, config2.members), message }));
       }
     }
     products.push({
@@ -24511,6 +24511,109 @@ function repoTree(base, { describe: describe3, repo }) {
   };
 }
 
+// zurp-o-matic/catalog/member-kit.mjs
+var README = "README.md";
+var SIGNAL_WORKFLOW = ".github/workflows/zurp-site.yml";
+var MEMBER_CI = ".gitea/workflows/ci.yml";
+var MEMBER_FILES = Object.freeze([README, SIGNAL_WORKFLOW, MEMBER_CI]);
+var LICENSE_PATHS = Object.freeze(["LICEN[CS]E*", "[Ll]icen[cs]e*", "UNLICENSE*", "[Uu]nlicense*", "COPYING*", "[Cc]opying*"]);
+var KIT_FOLDER = "readme-kit";
+var KIT_FOOTER = `${KIT_FOLDER}/footer.md`;
+var KIT_SIGNAL = `${KIT_FOLDER}/${SIGNAL_WORKFLOW.split("/").pop()}`;
+var kitHeader = (slug) => `${KIT_FOLDER}/repos/${slug}.md`;
+var CHECK_DIR = `${KIT_FOLDER}/check`;
+var CHECK_SCRIPT = "member-check.mjs";
+var CHECK_CONFIG = CONFIG_FILE;
+var CHECK_STEP = `${KIT_FOLDER}/member-check.yml`;
+var RAW_HOST = "https://raw.githubusercontent.com";
+var kitSource = (orgReadmeRepo) => `${RAW_HOST}/${orgReadmeRepo}/HEAD/`;
+var checkSource = (orgReadmeRepo) => `${kitSource(orgReadmeRepo)}${CHECK_DIR}/`;
+function checkLine(source) {
+  if (!/^https?:\/\/[A-Za-z0-9._~:/-]+\/$/.test(source)) throw new Error(`member kit: ${JSON.stringify(source)} is not the address of a folder the line can fetch from`);
+  const q = JSON.stringify;
+  const program = [
+    'import{mkdtempSync as m,writeFileSync as w}from"node:fs";import{tmpdir as t}from"node:os";import{join as j}from"node:path";import{spawnSync as s}from"node:child_process";',
+    `const u=${q(source)},f=[${q(CHECK_SCRIPT)},${q(CHECK_CONFIG)}],d=m(j(t(),"member-check-"));`,
+    'try{for(const n of f){const r=await fetch(u+n,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error("HTTP "+r.status+" for "+u+n);w(j(d,n),Buffer.from(await r.arrayBuffer()))}}',
+    'catch(e){console.log("::warning title=zurp-o-matic::NO CHECK RAN - the check of the organisation could not be fetched from "+u+" ("+(e.cause?.code??e.cause?.message??e.message)+") - this step passes without it");process.exit(0)}',
+    "const g=process.env.GITHUB_REPOSITORY;",
+    'process.exit(s(process.execPath,[j(d,f[0]),"--config",j(d,f[1]),...(g?["--repo",g.split("/").pop()]:[])],{stdio:"inherit"}).status??1)'
+  ].join("");
+  return `node --input-type=module -e '${program}'`;
+}
+var holdsCheckLine = (text, line) => text.includes(line);
+var repoName = (product) => String(product.repo).replace(/\/+$/, "").split("/").pop();
+async function readMemberFiles(backend, products) {
+  const members2 = [];
+  for (const p of products) {
+    const repo = repoName(p);
+    members2.push({ slug: p.slug, repo, files: await readRepoFiles(backend, repo, MEMBER_FILES) });
+  }
+  return { paths: [...MEMBER_FILES], members: members2 };
+}
+function blockState(readme, block) {
+  const whole = block.trim();
+  if (readme.includes(whole)) return "same";
+  const lines = whole.split("\n").map((l) => l.trim()).filter(Boolean);
+  const held = new Set(readme.split("\n").map((l) => l.trim()));
+  return lines.length && (held.has(lines[0]) || held.has(lines.at(-1))) ? "edited" : "absent";
+}
+function memberKitProblems(members2, { header, footer, workflow, check: check2 = null }) {
+  const out = [];
+  for (const m of members2) {
+    const where = `repository ${m.repo}`;
+    if (workflow) {
+      const text = m.files[SIGNAL_WORKFLOW];
+      if (text === null) {
+        out.push(
+          problem("member-kit", {
+            repo: m.repo,
+            file: SIGNAL_WORKFLOW,
+            message: `${where}: no ${SIGNAL_WORKFLOW} \u2014 the site is not signalled when the repository changes; copy ${workflow.file} of the README kit there, as is`
+          })
+        );
+      } else if (text !== workflow.text) {
+        out.push(
+          problem("member-kit", {
+            repo: m.repo,
+            file: SIGNAL_WORKFLOW,
+            message: `${where}: ${SIGNAL_WORKFLOW} differs from ${workflow.file} of the README kit \u2014 copy it again, as is`
+          })
+        );
+      }
+    }
+    if (check2) {
+      const ci = m.files[MEMBER_CI];
+      if (ci === null || ci === void 0) {
+        out.push(
+          problem("member-kit", {
+            repo: m.repo,
+            file: MEMBER_CI,
+            message: `${where}: no ${MEMBER_CI} \u2014 the check of the organisation does not run in its CI; paste the line of ${check2.file} of the README kit in it, once, as is`
+          })
+        );
+      } else if (!holdsCheckLine(ci, check2.line)) {
+        out.push(
+          problem("member-kit", {
+            repo: m.repo,
+            file: MEMBER_CI,
+            message: `${where}: ${MEMBER_CI} does not hold the line of the check of the organisation \u2014 paste the line of ${check2.file} of the README kit in it, once, as is`
+          })
+        );
+      }
+    }
+    const readme = m.files[README];
+    for (const [name, block] of [["header", header(m.slug)], ["footer", footer]]) {
+      if (!block) continue;
+      const state = readme === null ? "no-readme" : blockState(readme, block.text);
+      if (state === "same") continue;
+      const message = state === "no-readme" ? `${where}: no ${README} \u2014 its ${name} block (${block.file} of the README kit) is not pasted` : state === "absent" ? `${where}, ${README}: no ${name} block \u2014 paste ${block.file} of the README kit once, as is` : `${where}, ${README}: its ${name} block differs from ${block.file} of the README kit \u2014 paste it again, as is`;
+      out.push(problem("member-kit", { repo: m.repo, file: README, field: name, message }));
+    }
+  }
+  return out;
+}
+
 // zurp-o-matic/member-check/check.mjs
 function memberBackend(root, { org, repo }) {
   const tree = repoTree(root, { describe: "member", repo });
@@ -24537,7 +24640,66 @@ function memberBackend(root, { org, repo }) {
     }
   };
 }
-async function checkMember({ root, config: config2, repo = basename(resolve3(root)) }) {
+var KIT_VAR = "ZURP_MEMBER_KIT";
+var KIT_TIMEOUT = 3e4;
+function kitReader(address) {
+  if (/^https?:\/\//i.test(address)) {
+    const base = address.endsWith("/") ? address : `${address}/`;
+    return {
+      address: base,
+      async read(path) {
+        try {
+          const r = await fetch(base + path, { signal: AbortSignal.timeout(KIT_TIMEOUT) });
+          if (!r.ok) return { error: `HTTP ${r.status}` };
+          return { text: Buffer.from(await r.arrayBuffer()).toString("utf8") };
+        } catch (e) {
+          return { error: String(e?.cause?.code ?? e?.cause?.message ?? e?.message ?? e) };
+        }
+      }
+    };
+  }
+  const root = resolve3(address);
+  return {
+    address: root,
+    async read(path) {
+      const file2 = join3(root, path);
+      try {
+        if (!existsSync4(file2) || !statSync2(file2).isFile()) return { error: "absent" };
+        return { text: readFileSync3(file2, "utf8") };
+      } catch (e) {
+        return { error: String(e?.code ?? e?.message ?? e) };
+      }
+    }
+  };
+}
+async function kitGaps({ backend, config: config2, product, kit, where }) {
+  const wanted = [
+    ["header", kitHeader(product.slug)],
+    ["footer", KIT_FOOTER],
+    // The build compares no workflow when the kit writes none: the site's repository is unknown.
+    ...config2.siteRepo === null ? [] : [["workflow", KIT_SIGNAL]]
+  ];
+  const read = await Promise.all(wanted.map(([, file2]) => kit.read(file2)));
+  const held = {};
+  const unread = [];
+  wanted.forEach(([name, file2], i) => {
+    if (typeof read[i].text === "string") held[name] = { file: file2, text: read[i].text };
+    else unread.push(`${file2} (${read[i].error})`);
+  });
+  const { members: members2 } = await readMemberFiles(backend, [product]);
+  const notices = memberKitProblems(members2, {
+    header: () => held.header ?? null,
+    footer: held.footer ?? null,
+    workflow: held.workflow ?? null,
+    check: { file: CHECK_STEP, line: checkLine(checkSource(config2.orgReadmeRepo)) }
+  });
+  const said = notices.map((p) => p.message);
+  if (unread.length) {
+    said.push(`${where}: kit comparison not run for ${unread.join(", ")} \u2014 not read from the README kit at ${kit.address}; the rest is checked`);
+  }
+  return said;
+}
+async function checkMember({ root, config: config2, repo = basename(resolve3(root)), kit = kitSource(config2.orgReadmeRepo) }) {
   const backend = memberBackend(root, { org: config2.org, repo });
   const sheet = config2.members.sheet;
   const released = config2.readmeKit?.releasedStatus ?? null;
@@ -24566,7 +24728,7 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
   let status;
   const publishes = released === null ? `${config2.org} publishes no status (no \`readmeKit.releasedStatus\`)` : `${config2.org} publishes at status \`${released}\``;
   if (!product) {
-    status = `${where}: ${publishes}; its sheet is refused (below), its natures are not evaluated`;
+    status = `${where}: ${publishes}; its sheet is refused (below), its natures are not evaluated, nor is it compared with the README kit`;
   } else {
     if (released === null) status = `${where}: ${publishes}: no requirement of a nature is blocking`;
     else if (product.status === released) status = `${where}: ${publishes}, and this project is \`${product.status}\`: every requirement of its natures is blocking`;
@@ -24574,6 +24736,7 @@ async function checkMember({ root, config: config2, repo = basename(resolve3(roo
     for (const f of evaluateNatures(product, config2.natures, released)) {
       say(f.severity, `${where} (${findingPlace(f, config2.members)}): ${f.message}`);
     }
+    for (const message of await kitGaps({ backend, config: config2, product, kit: kitReader(kit), where })) say("warning", message);
   }
   return { member: true, status, findings, product };
 }
@@ -24588,11 +24751,11 @@ function checkLines({ member, status, findings }) {
     `${plural2(errors, "error")}, ${plural2(warnings, "warning")}: ${errors ? "the check fails" : "the check passes"}`
   ];
 }
-var USAGE = "usage: node <the check> --config <the organisation's zurp-o-matic.yml> [--root <the member repository, by default the current folder>] [--repo <its name, by default the name of its folder>]";
-async function main(argv, { log = console.log, error: error62 = console.error } = {}) {
+var USAGE = `usage: node <the check> --config <the organisation's zurp-o-matic.yml> [--root <the member repository, by default the current folder>] [--repo <its name, by default the name of its folder>] [--kit <the README kit compared with: an address http(s) or a folder, by default ${KIT_VAR}, else the kit the organisation publishes>]`;
+async function main(argv, { log = console.log, error: error62 = console.error, env = process.env } = {}) {
   let values;
   try {
-    ({ values } = parseArgs({ args: argv, options: { config: { type: "string" }, root: { type: "string" }, repo: { type: "string" } }, strict: true, allowPositionals: false }));
+    ({ values } = parseArgs({ args: argv, options: { config: { type: "string" }, root: { type: "string" }, repo: { type: "string" }, kit: { type: "string" } }, strict: true, allowPositionals: false }));
   } catch (e) {
     error62(`member check: ${e.message}
 ${USAGE}`);
@@ -24620,7 +24783,8 @@ ${USAGE}`);
     error62(`member check: no repository at ${root} (--root)`);
     return 2;
   }
-  const result = await checkMember({ root, config: config2, repo: values.repo ?? basename(root) });
+  const kit = values.kit || env[KIT_VAR] || kitSource(config2.orgReadmeRepo);
+  const result = await checkMember({ root, config: config2, repo: values.repo ?? basename(root), kit });
   for (const line of checkLines(result)) log(line);
   return result.findings.some((f) => f.severity === "error") ? 1 : 0;
 }

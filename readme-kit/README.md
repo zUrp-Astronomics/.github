@@ -549,8 +549,8 @@ avec le secret de l'organisation `ZURP_SITE_DISPATCH` (un jeton qui a le droit d
 dépôt), dans trois cas :
 
 - une release du dépôt **publiée, dépubliée ou supprimée** ;
-- un push sur `main` qui touche `9_Assets/`, `LICENSE-HARDWARE` ou `.github/workflows/zurp-site.yml`
-  lui-même ;
+- un push sur `main` qui touche un fichier que le site lit du dépôt, l'un de ces chemins (motifs
+  `paths` de GitHub Actions) : `9_Assets/**`, `LICENSE-HARDWARE`, `LICEN[CS]E*`, `[Ll]icen[cs]e*`, `UNLICENSE*`, `[Uu]nlicense*`, `COPYING*`, `[Cc]opying*`, `README.md`, `.github/workflows/zurp-site.yml`, `.gitea/workflows/ci.yml` ;
 - à la main : onglet **Actions** du dépôt du produit, le workflow, **Run workflow**.
 
 Tant qu'un dépôt ne l'a pas copié, chaque build le signale par un avis (ci-dessous) : c'est le
