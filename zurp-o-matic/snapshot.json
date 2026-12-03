@@ -1,5 +1,5 @@
 {
-  "contract": 11,
+  "contract": 12,
   "source": "github",
   "org": "zUrp-Astronomics",
   "read": "GitHub (zUrp-Astronomics, authenticated)",
@@ -417,11 +417,21 @@
       "posterFile": "wraith.webp"
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 11, this engine compares contract 12 only — comparison impossible, nothing compared"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-Astronomics/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 8
+    "state": "impossible",
+    "products": null
   }
 }
