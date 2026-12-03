@@ -600,6 +600,10 @@ Dans l'ordre d'une fiche :
 - **`basedOn`** — facultatif ; `text`.
 - **`posterAlt`** — **attendu** ; `text`.
 - **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
+- **`taglineEn`** — facultatif ; `text` (« the English of `tagline`, shown by the FR/EN button of the product page »).
+- **`categoryEn`** — facultatif ; `text` (« the English of `category`, shown by the FR/EN button of the product page »).
+- **`descriptionEn`** — facultatif ; `list` de `text`.
+- **`posterAltEn`** — facultatif ; `text` (« the English of `posterAlt`, shown by the FR/EN button of the product page »).
 
 - **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
   produit du site (ci-dessous, « Ce qui retire un produit »).

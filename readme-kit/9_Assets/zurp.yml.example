@@ -55,3 +55,15 @@ posterAlt:
 
 # accent — required; text: a #rrggbb colour — it matches the regular expression `^#[0-9a-fA-F]{6}$`.
 accent:
+
+# taglineEn — optional; text: the English of `tagline`, shown by the FR/EN button of the product page.
+# taglineEn:
+
+# categoryEn — optional; text: the English of `category`, shown by the FR/EN button of the product page.
+# categoryEn:
+
+# descriptionEn — optional; list of text.
+# descriptionEn:
+
+# posterAltEn — optional; text: the English of `posterAlt`, shown by the FR/EN button of the product page.
+# posterAltEn:
