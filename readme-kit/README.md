@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-11-30
+**Dernière révision** : 2026-12-03
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -240,7 +240,7 @@ fichier de plus de 100 Mo.
 | `6_Driver/` | drivers (INDI, ASCOM…) | Les drivers. |
 | `7_Docs/` | documentation du projet : protocole, notes de conception | La documentation du projet ; le README racine reste la porte d'entrée. |
 | `8_References/` | documents de référence externes (normes, projets amont) | Ce que le projet consulte, pas ce qu'il produit. |
-| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` + affiche) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
+| `9_Assets/` | images des README et de la doc ; vitrine du site (`zurp.yml` + affiche, § 9) ; manuel du produit, publié par le site (`manual/`, § 7) | Les ressources pour l'extérieur, et la vitrine lue par le site. |
 
 ### Fichiers de carte (`1_Board/`)
 
@@ -572,3 +572,137 @@ même en mode strict. Les avis sont dans le résumé du job `build` du déploiem
 dans une fin de ligne. Un bloc est « retouché » quand le `README.md` en porte la première ou la
 dernière ligne, mais pas le bloc entier ; « absent » sinon. Pour effacer l'avis, recolle le bloc, ou
 recopie le workflow, tel quel.
+
+## 9. La fiche d'un produit : la norme, et ce qui arrive hors norme
+
+La fiche d'un produit, `9_Assets/zurp.yml` de son dépôt, est ce que le site
+lit de lui à chaque build : son nom, sa section, son statut, ses textes, son affiche, ses natures.
+Ce qui suit est la norme du site, tirée de sa configuration à chaque déploiement. Le site surveille
+les inattentions, pas les choix : une valeur hors de la norme est permise, elle est publiée et
+signalée. Cette section dit ce qui arrive alors, et ce qui, seul, retire un produit du site.
+
+### Les champs
+
+Dans l'ordre d'une fiche :
+
+- **`name`** — **obligatoire** ; `text`.
+- **`section`** — **obligatoire** ; `text`, l'un de `mounts`, `cameras`, `gadgets`, `future`.
+- **`status`** — **obligatoire** ; `text`, l'un de `wip`, `future`, `released`.
+- **`poster`** — facultatif ; `text`, le chemin d'une image de `9_Assets/` (sans `/` en tête, sans `..`), au format `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`.
+- **`kinds`** — facultatif ; `list` de `text` (« the natures of the project, each one of `hardware`, `firmware`, `software`, `web`, `custom` — an empty list declares none »).
+- **`custom`** — facultatif ; `text` (« what the project is, the label of the nature `custom`: written when `kinds` holds `custom`, and only then »).
+- **`url`** — facultatif ; `text` (« an https:// URL, the page of the project »).
+- **`docs`** — facultatif ; `text` (« an https:// URL, the documentation of the project where it lives »).
+- **`tagline`** — **attendu** ; `text`.
+- **`slogan`** — **attendu** ; `text`.
+- **`category`** — **attendu** ; `text`.
+- **`description`** — **attendu** ; `list` de `text`.
+- **`basedOn`** — facultatif ; `text`.
+- **`posterAlt`** — **attendu** ; `text`.
+- **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
+
+- **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
+  produit du site (ci-dessous, « Ce qui retire un produit »).
+- **Attendu** : la norme du site. Absent (ou écrit vide), le produit est publié sans lui, et le
+  rapport le signale.
+- **Facultatif** : absent, le produit est publié sans lui, et rien n'est signalé, sauf dans trois
+  cas : l'affiche, `poster` (« Pas d'affiche », ci-dessous : un avis, qui fait échouer le mode
+  strict) ; le libellé `custom`, quand `kinds:` porte la nature `custom` ; un champ qu'exige une
+  nature que la fiche déclare (« Les natures d'un projet », ci-dessous). Ces deux derniers sont des
+  avis, jamais un échec.
+
+Un `text` est un texte non vide ; un `number`, un nombre ; un `list`, une liste non vide d'éléments
+de son type ; une valeur `opaque`, toute valeur YAML, lue telle qu'écrite. Ce que le site déduit du
+dépôt ne s'écrit pas dans la fiche : le slug (le nom du dépôt en minuscules), le lien vers le dépôt,
+la dernière release, la licence, le manuel (§ 7).
+
+### Les sections et les statuts
+
+`section:` est l'une des sections du catalogue, dans leur ordre :
+
+- `mounts` — Montures
+- `cameras` — Caméras
+- `gadgets` — Accessoires
+- `future` — À venir
+
+`status:` est l'un de `wip`, `future`, `released`. Le statut s'écrit à la
+main : il n'est jamais déduit des releases. `released` est le statut
+publié : celui auquel une exigence de nature non remplie est l'avis le plus grave (ci-dessous, « Les
+natures d'un projet »).
+
+### Ce que le site fait d'une fiche hors norme
+
+Le produit est publié, la valeur telle qu'écrite ou sans le champ, et rien n'est corrigé en
+silence :
+
+- **Une section hors de la liste** (une faute de frappe, ou une section que le projet veut) : le
+  produit est publié avec sa section telle qu'écrite, jamais remplacée. La page d'accueil lui donne
+  une étagère à elle, après celles de la liste, titrée par la valeur écrite.
+- **Un statut hors de la liste** : le produit est publié avec son statut tel qu'écrit. Le badge de
+  statut de sa page porte la valeur écrite ; le badge de statut de son README (§ 2) aussi, en gris.
+- **Un champ attendu absent**, ou écrit vide : le produit est publié sans ce champ.
+- **Un champ mal formé** — d'un autre type, un texte vide ou qui ne suit pas son expression
+  régulière, une liste vide, une adresse qui n'est pas `https://`, une affiche hors de
+  `9_Assets/` ou d'un format non admis —, attendu ou facultatif : il est retiré, et le
+  produit est publié sans lui. Un champ obligatoire mal formé, lui, retire le produit (ci-dessous).
+- **Un champ que la fiche n'a pas à porter** — inconnu (une faute de frappe, le champ d'une autre
+  organisation) ou que le site déduit (le slug, la release…) — : il est ignoré, le produit est
+  publié.
+- **Pas d'affiche** — aucune déclarée, un fichier absent, ou des octets qui ne sont pas une image —
+  : le produit est publié sans affiche. Sa page montre son nom en titre, sa tuile de la page
+  d'accueil n'a pas d'image, et sa carte d'aperçu (§ 3) est dessinée sans elle.
+
+Un champ absent ou retiré n'est affiché nulle part : la page du produit, sa tuile et sa carte
+d'aperçu n'ont rien à sa place. Deux exceptions, des replis du site : sans `accent`, la page et la
+tuile prennent la couleur du site ; une affiche sans `posterAlt` prend le nom du produit pour texte
+alternatif, sur sa page comme sur sa tuile.
+
+**Chacun de ces écarts est un avis du rapport du catalogue** (résumé du job `build` du déploiement
+du site, onglet **Actions**), qui nomme le dépôt, la fiche et le champ, la valeur écrite et celles
+de la liste pour une section ou un statut : « Sections or statuses out of the vocabulary », « Fields
+of a sheet expected and missing », « Fields of a sheet left out, ill-formed », « Fields of a sheet
+ignored, unknown or deduced », « Products without a poster ». **Un avis n'arrête jamais le build**
+hors du mode strict. Le mode strict est la clé `strict` de la configuration du site, publiée telle
+quelle à <https://raw.githubusercontent.com/zUrp-Astronomics/.github/HEAD/readme-kit/check/zurp-o-matic.yml> : quand elle vaut `true`, chacun de ces écarts,
+sauf un champ ignoré, fait échouer le build, et rien n'est publié.
+
+Une faute de frappe se corrige dans la fiche. Une section ou un statut que le projet veut voir dans
+la liste se demande à l'architecte du site, qui l'ajoute à la configuration du site (comme un
+onglet du manuel, § 7) ou répond.
+
+### Ce qui retire un produit du site
+
+Un produit n'est pas publié dans ces cas, et seulement dans ceux-là :
+
+- sa fiche n'est pas du YAML lisible ;
+- sa fiche n'est pas une table de champs (une liste, un texte seul…) ;
+- un champ **obligatoire** de la liste ci-dessus est absent, vide, ou n'est pas un texte ;
+- le nom du dépôt ne peut pas être une adresse du site : son slug, le nom en minuscules, n'est pas
+  fait de lettres minuscules, de chiffres, de `-` et de `_` (commençant par une lettre ou un
+  chiffre), ou c'est un nom que la configuration du site réserve à ses propres pages.
+
+Le rapport le dit dans « Products skipped (not published) », chaque problème nommant le dépôt et le
+champ ; hors du mode strict, le build publie les autres produits. Rien d'autre ne retire un
+produit : ni une valeur hors de la liste, ni un champ attendu absent, ni l'affiche, ni les natures.
+Corrige la fiche : le produit revient au build suivant.
+
+### Les natures d'un projet
+
+`kinds:` dit ce qu'est le projet : ses natures, chacune l'une de celles-ci — une liste vide, ou pas
+de `kinds:`, n'en déclare aucune. Ce que chacune demande est ce que la configuration du site en
+déclare :
+
+- `hardware` : un fichier du manuel, `9_Assets/manual/assembly.<lang>.md`, lisible et non vide (une langue suffit, § 7).
+- `firmware` : un fichier du manuel, `9_Assets/manual/setup.<lang>.md`, lisible et non vide (une langue suffit, § 7).
+- `software` : l'un de : un fichier du manuel, `9_Assets/manual/usage.<lang>.md`, lisible et non vide (une langue suffit, § 7) ; ou le champ `docs` dans la fiche, bien formé.
+- `web` : le champ `url` dans la fiche, bien formé.
+- `custom` : seulement son libellé, `custom:` dans la fiche, ce qu'est le projet, écrit quand `kinds:` porte `custom`, et seulement alors.
+
+**Une exigence non remplie est un avis, jamais un échec**, même en mode strict : le produit est
+publié avec ses natures telles qu'écrites. Au statut `released`, le
+statut publié, c'est l'avis le plus grave, que le rapport liste à part (« Requirements of natures not
+met — the project is at the status published ») ; à tout autre statut, un avis ordinaire
+(« Requirements of natures not met »). Une faute de déclaration — une nature
+qui n'est pas de cette liste, une nature écrite deux fois, `custom` sans
+son libellé (`custom:`) ou ce libellé sans `custom` — est un avis de
+même (« Natures declared wrong »), et le produit est publié.
