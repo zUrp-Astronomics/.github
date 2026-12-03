@@ -290,6 +290,31 @@ POINTS D'ATTENTION
   - <à remplir>
 ```
 
+### Les fichiers de fabrication dans la release
+
+La page du produit sur le site propose les fichiers de fabrication de ses cartes, pris dans **la
+release** du produit (jamais dans `main`) : son bloc **Fabriquer** (ancre `#fab`), dans l'onglet
+**Assembly** quand le produit a un manuel (§ 7), dans la page sinon. Chaque fichier y est lié là où
+GitHub le sert : le site ne le copie pas.
+
+- **Le zip de fabrication**, le « tout télécharger » d'une carte : les fichiers de la carte (ceux du
+  tableau ci-dessus) dans un seul zip, nommé comme eux, `<Produit>-v<version>_fab.zip` (par
+  exemple `Basilisk-v1.0b_fab.zip`) ; avec plusieurs cartes, un zip par carte,
+  `<Produit>-<Carte>-v<version>_fab.zip`. Ce n'est pas le `_3-Gerber.zip`, qui ne porte que les
+  Gerber et les perçages.
+- **On l'attache à la release**, avec le logiciel quand le produit en publie un (§ 6) : dans
+  `out/` du workflow de release, il part avec les autres fichiers.
+- **On peut aussi attacher les fichiers du tableau un par un**, sous leur nom de `1_Board/` : la page
+  montre ce qui est attaché, le zip et chaque fichier, carte par carte, sans mélanger les cartes.
+  Quels fichiers, un par un ou seulement le zip, c'est le choix du produit.
+- **Le nom fait foi.** Le nombre de `_` avant le numéro peut varier (`__3-Gerber.zip` est reconnu
+  comme `_3-Gerber.zip`) ; un fichier qui ne suit aucun nom du tableau n'est pas montré, et le build
+  le signale.
+- **Une seule release est lue par produit** : la plus récente qui porte un fichier lu, logiciel ou
+  fabrication (§ 6, « La release retenue »). Une release porte donc **tout** ce que le produit
+  publie : une release qui ne porterait que la fabrication ferait disparaître l'install de la page,
+  et une qui ne porterait que le logiciel, les fichiers de fabrication.
+
 ## 6. Publier un logiciel
 
 Un produit publie le logiciel de sa carte dans une release GitHub, construite par GitHub Actions. Le
@@ -338,11 +363,15 @@ jobs:
         run: gh api repos/zUrp-Astronomics/zurp-astronomics.github.io/dispatches -f event_type=zurp-catalog
 ```
 
-**La release retenue.** La plus récente release publiée (brouillons exclus, prereleases comprises)
-**qui porte au moins un fichier installable** : `manifest.json`, un `*.hex` ou un `*.img.xz`. Une
-release plus récente sans fichier installable laisse publiée la précédente : c'est le cas normal
-pendant qu'une release se construit. La version installée est le tag de cette release ; elle peut
-être plus ancienne que la version affichée du produit.
+**La release retenue.** Le site lit **une seule release** par produit : la plus récente release
+publiée (brouillons exclus, prereleases comprises) **qui porte au moins un fichier lu** — un fichier
+installable, `manifest.json`, un `*.hex` ou un `*.img.xz`, ou un fichier de fabrication (§ 5,
+« Les fichiers de fabrication dans la release »). Une release porte donc **tout** ce que le produit
+publie, logiciel et fabrication : une release plus récente qui ne porterait que les fichiers de
+fabrication serait la release retenue, et l'install disparaîtrait de la page. Une release plus
+récente sans aucun fichier lu laisse publiée la précédente : c'est le cas normal pendant qu'une
+release se construit. La version installée est le tag de cette release ; elle peut être plus
+ancienne que la version affichée du produit.
 
 ### ESP : ESP Web Tools
 
@@ -503,6 +532,11 @@ Quand le produit a quelque chose à installer (§ 6), le bloc **Install** du sit
 téléchargements, banc) est dans l'onglet **Setup**, après le texte du projet, et dans aucun autre.
 Un produit qui a un manuel et quelque chose à installer a un onglet Setup même sans `setup.*.md` :
 il ne porte alors que le bloc Install. L'ancre `#install` de la page ouvre l'onglet Setup.
+
+De même, quand la release du produit porte des fichiers de fabrication (§ 5), le bloc **Fabriquer**
+du site est dans l'onglet **Assembly**, après le texte du projet, et dans aucun autre ; un produit
+qui a un manuel et des fichiers de fabrication a un onglet Assembly même sans `assembly.*.md`. L'ancre
+`#fab` de la page ouvre l'onglet Assembly.
 
 Chaque onglet a son ancre, stable, son nom de fichier sans la langue : `https://zurp-astronomics.github.io/<slug>/#overview`, `https://zurp-astronomics.github.io/<slug>/#assembly`, `https://zurp-astronomics.github.io/<slug>/#setup`, `https://zurp-astronomics.github.io/<slug>/#usage`.
 Sans ancre, la page s'ouvre sur son premier onglet.
