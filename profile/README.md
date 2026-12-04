@@ -46,7 +46,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 </tr>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/maelstrom/"><img src="https://zurp-astronomics.github.io/brand/posters/maelstrom.webp" alt="Maelstrom poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/maelstrom/">Maelstrom</a></b> — A cooled APS-C astrocam built around the CCD of a Nikon D40 — for less than the price of a new CMOS camera. <a href="https://github.com/zUrp-Astronomics/Maelstrom"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a><br><sub>Based on Cam86 / Cam87</sub></td>
+<td><b><a href="https://zurp-astronomics.github.io/maelstrom/">Maelstrom</a></b> — Une astrocam APS-C refroidie, bâtie autour du CCD d'un Nikon D40 — pour moins que le prix d'une caméra CMOS neuve. / A cooled APS-C astrocam built around the CCD of a Nikon D40 — for less than the price of a new CMOS camera. <a href="https://github.com/zUrp-Astronomics/Maelstrom"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a><br><sub>Based on Cam86 / Cam87</sub></td>
 </tr>
 </table>
 
