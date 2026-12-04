@@ -55,7 +55,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 <table>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/kraken/"><img src="https://zurp-astronomics.github.io/brand/posters/kraken.webp" alt="Kraken poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/kraken/">Kraken</a></b> — A powerbox the size of a Raspberry Pi: 250 W in, six USB ports and six switchable power outputs for the whole imaging rig. <a href="https://github.com/zUrp-Astronomics/Kraken"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
+<td><b><a href="https://zurp-astronomics.github.io/kraken/">Kraken</a></b> — Une powerbox de la taille d'un Raspberry Pi : 250 W en entrée, six ports USB et six sorties d'alimentation commutables pour tout l'équipement d'imagerie. / A powerbox the size of a Raspberry Pi: 250 W in, six USB ports and six switchable power outputs for the whole imaging rig. <a href="https://github.com/zUrp-Astronomics/Kraken"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
 </tr>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/unicorn/"><img src="https://zurp-astronomics.github.io/brand/posters/unicorn.webp" alt="Unicorn poster" width="100"></a></td>
