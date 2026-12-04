@@ -527,14 +527,14 @@ de `9_Assets/manual/`, au nom fixe :
 
 | onglet | fichier | ce qu'il porte |
 |---|---|---|
-| La bête | `overview.en.md` | la vitrine du produit : ce qu'il est, ce qu'il fait |
-| Assemblage | `assembly.en.md` | l'assemblage : souder, imprimer, monter |
-| Installation | `setup.en.md` | la configuration ; le bloc Install du site y est ajouté |
-| Utilisation | `usage.en.md` | l'utilisation |
+| La bête | `overview.fr.md`, `overview.en.md` | la vitrine du produit : ce qu'il est, ce qu'il fait |
+| Assemblage | `assembly.fr.md`, `assembly.en.md` | l'assemblage : souder, imprimer, monter |
+| Installation | `setup.fr.md`, `setup.en.md` | la configuration ; le bloc Install du site y est ajouté |
+| Utilisation | `usage.fr.md`, `usage.en.md` | l'utilisation |
 
 - **Tout fichier est livré, seuls ces onglets sont affichés.** Chaque fichier `<nom>.<langue>.md`
   de `9_Assets/manual/` est lu et livré au site, quel que soit son nom ; la page n'en montre que les
-  onglets de ce vocabulaire, dans une langue parmi `en`, `fr`. Un fichier d'un autre nom
+  onglets de ce vocabulaire, dans une langue parmi `fr`, `en`. Un fichier d'un autre nom
   (`api.en.md`, `notes.en.md`…) n'est affiché nulle part, et il est **signalé au build** (voir plus
   bas) ; un `.md` qui n'est pas nommé `<nom>.<langue>.md` (`Overview.md`, `setup.md`…) n'est pas
   lu, et il est signalé de même. Les images du manuel, et ce qui est rangé dans un sous-dossier, ne
@@ -545,9 +545,16 @@ de `9_Assets/manual/`, au nom fixe :
 
 ### La langue
 
-Chaque fichier existe en anglais, `<onglet>.en.md`, et en français, `<onglet>.fr.md`. La page montre
-l'anglais ; quand il manque (ou qu'il est illisible), elle montre le français à sa place, marqué
-comme tel. Le site est en anglais : un `.fr.md` seul est un repli, pas une traduction.
+Chaque fichier existe en français, `<onglet>.fr.md`, et en anglais, `<onglet>.en.md`. La page est
+en français ; celle d'un produit dont la fiche écrit un champ anglais a un bouton FR/EN :
+
+- **en mode FR**, le mode par défaut et celui qu'on voit sans JavaScript, l'onglet montre le
+  `.fr.md` ;
+- **en mode EN**, une fois le bouton actionné, il montre le `.en.md` ;
+- **un onglet écrit dans une seule langue** (l'autre fichier absent ou illisible) montre ce fichier
+  dans les deux modes, marqué de sa langue.
+
+Une page sans bouton montre le `.fr.md` de chaque onglet, son `.en.md` quand il n'a que lui.
 
 ### Le Markdown
 
