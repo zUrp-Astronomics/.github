@@ -68,7 +68,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 <table>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/wraith/"><img src="https://zurp-astronomics.github.io/brand/posters/wraith.webp" alt="Wraith poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/wraith/">Wraith</a></b> — An all-in-one mount controller on a Compute Module 5: mount control, imaging, plate solving and a web UI in one box. <a href="https://github.com/zUrp-Astronomics/Wraith"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
+<td><b><a href="https://zurp-astronomics.github.io/wraith/">Wraith</a></b> — Un contrôleur de monture tout-en-un sur Compute Module 5 : pilotage de la monture, imagerie, résolution astrométrique et interface web dans un seul boîtier. / An all-in-one mount controller on a Compute Module 5: mount control, imaging, plate solving and a web UI in one box. <a href="https://github.com/zUrp-Astronomics/Wraith"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
 </tr>
 </table>
 
