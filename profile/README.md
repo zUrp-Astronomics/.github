@@ -33,7 +33,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 </tr>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/kaiju/"><img src="https://zurp-astronomics.github.io/brand/posters/kaiju.webp" alt="Kaiju poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/kaiju/">Kaiju</a></b> — An all-in-one alt-az smart telescope on an Intel N100 — a free, open-source SeeStar on steroids. <a href="https://github.com/zUrp-Astronomics/Kaiju"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
+<td><b><a href="https://zurp-astronomics.github.io/kaiju/">Kaiju</a></b> — Un télescope intelligent alt-az tout-en-un sur un Intel N100 — un SeeStar libre et open source, sous stéroïdes. / An all-in-one alt-az smart telescope on an Intel N100 — a free, open-source SeeStar on steroids. <a href="https://github.com/zUrp-Astronomics/Kaiju"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
 </tr>
 </table>
 
@@ -59,7 +59,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 </tr>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/unicorn/"><img src="https://zurp-astronomics.github.io/brand/posters/unicorn.webp" alt="Unicorn poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/unicorn/">Unicorn</a></b> — A complete mount controller in a Tic-Tac box: dual-axis steppers, GNSS, encoders and a Wi-Fi hand controller, on TeenAstro. <a href="https://github.com/zUrp-Astronomics/Unicorn"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a><br><sub>Based on TeenAstro</sub></td>
+<td><b><a href="https://zurp-astronomics.github.io/unicorn/">Unicorn</a></b> — Un contrôleur de monture complet dans une boîte de Tic-Tac : moteurs pas à pas sur deux axes, GNSS, codeurs et raquette de commande Wi-Fi, sur TeenAstro. / A complete mount controller in a Tic-Tac box: dual-axis steppers, GNSS, encoders and a Wi-Fi hand controller, on TeenAstro. <a href="https://github.com/zUrp-Astronomics/Unicorn"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a><br><sub>Based on TeenAstro</sub></td>
 </tr>
 </table>
 

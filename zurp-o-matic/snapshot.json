@@ -288,16 +288,33 @@
       "name": "Kaiju",
       "section": "mounts",
       "status": "wip",
-      "tagline": "An all-in-one alt-az smart telescope on an Intel N100 — a free, open-source SeeStar on steroids.",
+      "tagline": {
+        "fr": "Un télescope intelligent alt-az tout-en-un sur un Intel N100 — un SeeStar libre et open source, sous stéroïdes.",
+        "en": "An all-in-one alt-az smart telescope on an Intel N100 — a free, open-source SeeStar on steroids."
+      },
       "slogan": "Over-engineered by principle",
-      "category": "Mount",
-      "description": [
-        "Smart telescopes are cute: sealed plastic, a tiny sensor behind a tiny lens, and an app that tells you what you're allowed to do. Kaiju takes the same all-in-one idea and removes every limit.",
-        "A harmonic alt-az head with an Intel N100 inside — a real computer, not a toy chip — carrying a Samyang AF 135 mm f/1.8 and an APS-C camera. It's built to crush the plastic boxes, not to compete with them.",
-        "Kaiju is where the whole zUrp bestiary ends up: Maelstrom behind the glass, Basilisk driving the lens, Kraken feeding the power, Unicorn moving the axes. About 5,000 hours of astro tinkering, condensed into one machine.",
-        "Glorious and shiny, but made the low-tech way: it smells of cold coffee, solder flux and a 3D printer that hasn't cooled down in weeks. One cave we refuse to enter is grinding glass. For everything else, buying is cheating."
-      ],
-      "posterAlt": "Kaiju poster on a worn, chipped cream plate: a gold-and-steel armoured mechanical kaiju with glowing golden eyes roars in front of a pale full moon, one clawed hand thrust forward, between golden rays and blueprint sketches of itself, above the slogan “Over-engineered by principle”.",
+      "category": {
+        "fr": "Monture",
+        "en": "Mount"
+      },
+      "description": {
+        "fr": [
+          "Les télescopes intelligents sont mignons : du plastique scellé, un petit capteur derrière un petit objectif, et une appli qui vous dit ce que vous avez le droit de faire. Kaiju reprend la même idée du tout-en-un et en retire toutes les limites.",
+          "Une tête alt-az à réducteurs harmoniques avec un Intel N100 à bord — un vrai ordinateur, pas une puce jouet — qui porte un Samyang AF 135 mm f/1.8 et une caméra APS-C. Il est fait pour écraser les boîtes en plastique, pas pour rivaliser avec elles.",
+          "Kaiju, c'est là que finit tout le bestiaire zUrp : Maelstrom derrière le verre, Basilisk aux commandes de l'objectif, Kraken à l'alimentation, Unicorn aux moteurs des axes. Environ 5 000 heures de bricolage astro, condensées en une seule machine.",
+          "Glorieuse et rutilante, mais faite à la manière low-tech : elle sent le café froid, le flux de soudure et l'imprimante 3D qui n'a pas refroidi depuis des semaines. Une caverne où nous refusons d'entrer : le polissage du verre. Pour tout le reste, acheter, c'est tricher."
+        ],
+        "en": [
+          "Smart telescopes are cute: sealed plastic, a tiny sensor behind a tiny lens, and an app that tells you what you're allowed to do. Kaiju takes the same all-in-one idea and removes every limit.",
+          "A harmonic alt-az head with an Intel N100 inside — a real computer, not a toy chip — carrying a Samyang AF 135 mm f/1.8 and an APS-C camera. It's built to crush the plastic boxes, not to compete with them.",
+          "Kaiju is where the whole zUrp bestiary ends up: Maelstrom behind the glass, Basilisk driving the lens, Kraken feeding the power, Unicorn moving the axes. About 5,000 hours of astro tinkering, condensed into one machine.",
+          "Glorious and shiny, but made the low-tech way: it smells of cold coffee, solder flux and a 3D printer that hasn't cooled down in weeks. One cave we refuse to enter is grinding glass. For everything else, buying is cheating."
+        ]
+      },
+      "posterAlt": {
+        "fr": "Affiche de Kaiju sur une plaque crème usée et écaillée : un kaiju mécanique cuirassé d'or et d'acier, aux yeux dorés luminescents, rugit devant une pâle pleine lune, une main griffue tendue en avant, entre des rayons dorés et des croquis techniques de lui-même, au-dessus du slogan « Over-engineered by principle ».",
+        "en": "Kaiju poster on a worn, chipped cream plate: a gold-and-steel armoured mechanical kaiju with glowing golden eyes roars in front of a pale full moon, one clawed hand thrust forward, between golden rays and blueprint sketches of itself, above the slogan “Over-engineered by principle”."
+      },
       "accent": "#d0913b",
       "repo": "https://github.com/zUrp-Astronomics/Kaiju",
       "release": null,
@@ -318,6 +335,12 @@
                 "lang": "en",
                 "file": "9_Assets/manual/overview.en.md",
                 "markdown": "\nSmart telescopes are cute: sealed plastic, a tiny sensor behind a tiny lens, and an app that tells\nyou what you are allowed to do. **Kaiju takes the same all-in-one idea and removes every limit.**\n\nA harmonic alt-az head with an **Intel N100** inside — a real computer, not a toy chip — carrying a\n**Samyang AF 135 mm F1.8 FE** and an **APS-C camera**. It is built to crush the plastic boxes, not to\ncompete with them.\n\n## At a glance\n\n| | |\n|---|---|\n| Head | harmonic alt-az |\n| Brain | Intel N100 |\n| Optics | Samyang AF 135 mm F1.8 FE |\n| Camera | APS-C |\n\n## The bestiary inside\n\nKaiju is where the whole zUrp bestiary ends up. About 5,000 hours of astro tinkering, condensed into\none machine.\n\n| Role | Product |\n|---|---|\n| Behind the glass | [Maelstrom](https://zurp-astronomics.github.io/maelstrom/) — cooled APS-C camera |\n| Driving the lens | [Basilisk](https://zurp-astronomics.github.io/basilisk/) — Sony E adapter |\n| Feeding the power | [Kraken](https://zurp-astronomics.github.io/kraken/) — powerbox |\n| Moving the axes | [Unicorn](https://zurp-astronomics.github.io/unicorn/) — mount controller |\n\nKaiju itself is purely mechanical: its electronics live in Unicorn.\n\n## Made the low-tech way\n\nGlorious and shiny, but it smells of cold coffee, solder flux and a 3D printer that hasn't cooled\ndown in weeks. The one cave we refuse to enter is grinding glass. For everything else, buying is\ncheating.\n\n## Status\n\nThe mechanics are being designed: nothing to assemble, set up or use yet.\n",
+                "images": []
+              },
+              {
+                "lang": "fr",
+                "file": "9_Assets/manual/overview.fr.md",
+                "markdown": "\nLes télescopes intelligents sont mignons : du plastique scellé, un petit capteur derrière un petit\nobjectif, et une appli qui vous dit ce que vous avez le droit de faire. **Kaiju reprend la même idée\ndu tout-en-un et en retire toutes les limites.**\n\nUne tête alt-az à réducteurs harmoniques avec un **Intel N100** à bord — un vrai ordinateur, pas une\npuce jouet — qui porte un **Samyang AF 135 mm F1.8 FE** et une **caméra APS-C**. Il est fait pour\nécraser les boîtes en plastique, pas pour rivaliser avec elles.\n\n## En bref\n\n| | |\n|---|---|\n| Tête | alt-az à réducteurs harmoniques |\n| Cerveau | Intel N100 |\n| Optique | Samyang AF 135 mm F1.8 FE |\n| Caméra | APS-C |\n\n## Le bestiaire à bord\n\nKaiju, c'est là que finit tout le bestiaire zUrp. Environ 5 000 heures de bricolage astro, condensées\nen une seule machine.\n\n| Rôle | Produit |\n|---|---|\n| Derrière le verre | [Maelstrom](https://zurp-astronomics.github.io/maelstrom/) — caméra APS-C refroidie |\n| Aux commandes de l'objectif | [Basilisk](https://zurp-astronomics.github.io/basilisk/) — adaptateur Sony E |\n| À l'alimentation | [Kraken](https://zurp-astronomics.github.io/kraken/) — boîtier d'alimentation |\n| Aux moteurs des axes | [Unicorn](https://zurp-astronomics.github.io/unicorn/) — contrôleur de monture |\n\nKaiju lui-même est purement mécanique : son électronique vit dans Unicorn.\n\n## Fait à la manière low-tech\n\nGlorieuse et rutilante, mais elle sent le café froid, le flux de soudure et l'imprimante 3D qui n'a\npas refroidi depuis des semaines. La seule caverne où nous refusons d'entrer, c'est le polissage du\nverre. Pour tout le reste, acheter, c'est tricher.\n\n## État\n\nLa mécanique est en cours de conception : rien à assembler, à configurer ni à utiliser pour l'instant.\n",
                 "images": []
               }
             ]
@@ -465,15 +488,30 @@
       "name": "Unicorn",
       "section": "gadgets",
       "status": "wip",
-      "tagline": "A complete mount controller in a Tic-Tac box: dual-axis steppers, GNSS, encoders and a Wi-Fi hand controller, on TeenAstro.",
+      "tagline": {
+        "fr": "Un contrôleur de monture complet dans une boîte de Tic-Tac : moteurs pas à pas sur deux axes, GNSS, codeurs et raquette de commande Wi-Fi, sur TeenAstro.",
+        "en": "A complete mount controller in a Tic-Tac box: dual-axis steppers, GNSS, encoders and a Wi-Fi hand controller, on TeenAstro."
+      },
       "slogan": "Small but effective",
-      "category": "Controller",
-      "description": [
-        "Unicorn is a pocket-sized controller for astronomical mounts, fitting in a Tic-Tac box. Based on the TeenAstro project, adapted for minimal footprint and maximal portability.",
-        "Full-featured despite the size: dual-axis stepper control (TMC2660), integrated GNSS, encoder support, WiFi through the hand controller, INDI/ASCOM compatible. A Tic-Tac box that outperforms most commercial hand controllers."
-      ],
+      "category": {
+        "fr": "Contrôleur",
+        "en": "Controller"
+      },
+      "description": {
+        "fr": [
+          "Unicorn est un contrôleur de poche pour montures astronomiques, qui tient dans une boîte de Tic-Tac. Basé sur le projet TeenAstro, adapté pour un encombrement minimal et une portabilité maximale.",
+          "Complet malgré sa taille : pilotage de moteurs pas à pas sur deux axes (TMC2660), GNSS intégré, prise en charge des codeurs, Wi-Fi par la raquette de commande, compatible INDI/ASCOM. Une boîte de Tic-Tac qui surpasse la plupart des raquettes de commande du commerce."
+        ],
+        "en": [
+          "Unicorn is a pocket-sized controller for astronomical mounts, fitting in a Tic-Tac box. Based on the TeenAstro project, adapted for minimal footprint and maximal portability.",
+          "Full-featured despite the size: dual-axis stepper control (TMC2660), integrated GNSS, encoder support, WiFi through the hand controller, INDI/ASCOM compatible. A Tic-Tac box that outperforms most commercial hand controllers."
+        ]
+      },
       "basedOn": "TeenAstro",
-      "posterAlt": "Unicorn poster on a worn, chipped cream plate: a rearing mechanical unicorn with cream armour plates, brass gears, a spiralled violet horn, a glowing violet eye and a flowing purple mane, in front of the full moon, deep violet rays and blueprint sketches of a horse head, above the slogan “Small but effective”.",
+      "posterAlt": {
+        "fr": "Affiche d'Unicorn sur une plaque crème usée et écaillée : une licorne mécanique cabrée, avec des plaques d'armure crème, des engrenages en laiton, une corne violette en spirale, un œil violet lumineux et une crinière pourpre ondoyante, devant la pleine lune, de profonds rayons violets et des croquis de plan d'une tête de cheval, au-dessus du slogan « Small but effective ».",
+        "en": "Unicorn poster on a worn, chipped cream plate: a rearing mechanical unicorn with cream armour plates, brass gears, a spiralled violet horn, a glowing violet eye and a flowing purple mane, in front of the full moon, deep violet rays and blueprint sketches of a horse head, above the slogan “Small but effective”."
+      },
       "accent": "#6109aa",
       "repo": "https://github.com/zUrp-Astronomics/Unicorn",
       "release": null,
