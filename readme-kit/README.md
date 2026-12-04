@@ -534,7 +534,7 @@ de `9_Assets/manual/`, au nom fixe :
 
 - **Tout fichier est livré, seuls ces onglets sont affichés.** Chaque fichier `<nom>.<langue>.md`
   de `9_Assets/manual/` est lu et livré au site, quel que soit son nom ; la page n'en montre que les
-  onglets de ce vocabulaire, dans une langue parmi `fr`, `en`. Un fichier d'un autre nom
+  onglets de ce vocabulaire, dans chaque langue où il est écrit. Un fichier d'un autre nom
   (`api.en.md`, `notes.en.md`…) n'est affiché nulle part, et il est **signalé au build** (voir plus
   bas) ; un `.md` qui n'est pas nommé `<nom>.<langue>.md` (`Overview.md`, `setup.md`…) n'est pas
   lu, et il est signalé de même. Les images du manuel, et ce qui est rangé dans un sous-dossier, ne
@@ -545,16 +545,19 @@ de `9_Assets/manual/`, au nom fixe :
 
 ### La langue
 
-Chaque fichier existe en français, `<onglet>.fr.md`, et en anglais, `<onglet>.en.md`. La page est
-en français ; celle d'un produit dont la fiche écrit un champ anglais a un bouton FR/EN :
+Chaque onglet s'écrit dans une langue ou plusieurs, un fichier par langue : `<onglet>.fr.md`,
+`<onglet>.en.md`… — toute langue écrite comme une étiquette de langue (`fr`, `en`, `pt-BR`). **Écris
+le manuel en `.fr.md` et en `.en.md`.** La page porte toutes les langues d'un onglet, et le lecteur
+en voit une : celle qu'il a choisie avec le bouton des langues, en haut de chaque page, sinon celle de
+son navigateur, sinon l'anglais, la langue par défaut du site — celle qu'on voit sans JavaScript.
 
-- **en mode FR**, le mode par défaut et celui qu'on voit sans JavaScript, l'onglet montre le
-  `.fr.md` ;
-- **en mode EN**, une fois le bouton actionné, il montre le `.en.md` ;
-- **un onglet écrit dans une seule langue** (l'autre fichier absent ou illisible) montre ce fichier
-  dans les deux modes, marqué de sa langue.
+- **Un onglet écrit en `.fr.md` et en `.en.md`** montre son français à un lecteur du français, son
+  anglais aux autres.
+- **Un onglet écrit dans une seule langue** (l'autre fichier absent ou illisible) montre ce fichier à
+  tout lecteur, marqué de sa langue : aucune traduction n'est exigée, et rien ne signale qu'elle
+  manque.
 
-Une page sans bouton montre le `.fr.md` de chaque onglet, son `.en.md` quand il n'a que lui.
+Il en va de même d'un champ de la fiche écrit par langue (§ 9).
 
 ### Le Markdown
 
@@ -686,10 +689,10 @@ Dans l'ordre d'une fiche :
 - **`basedOn`** — facultatif ; `text`.
 - **`posterAlt`** — **attendu** ; `text`.
 - **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
-- **`taglineEn`** — facultatif ; `text` (« the English of `tagline`, shown by the FR/EN button of the product page »).
-- **`categoryEn`** — facultatif ; `text` (« the English of `category`, shown by the FR/EN button of the product page »).
+- **`taglineEn`** — facultatif ; `text` (« the English of `tagline`, read during the transition: write `tagline` by language »).
+- **`categoryEn`** — facultatif ; `text` (« the English of `category`, read during the transition: write `category` by language »).
 - **`descriptionEn`** — facultatif ; `list` de `text`.
-- **`posterAltEn`** — facultatif ; `text` (« the English of `posterAlt`, shown by the FR/EN button of the product page »).
+- **`posterAltEn`** — facultatif ; `text` (« the English of `posterAlt`, read during the transition: write `posterAlt` by language »).
 
 - **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
   produit du site (ci-dessous, « Ce qui retire un produit »).
@@ -705,6 +708,40 @@ Un `text` est un texte non vide ; un `number`, un nombre ; un `list`, une liste 
 de son type ; une valeur `opaque`, toute valeur YAML, lue telle qu'écrite. Ce que le site déduit du
 dépôt ne s'écrit pas dans la fiche : le slug (le nom du dépôt en minuscules), le lien vers le dépôt,
 la dernière release, la licence, le manuel (§ 7).
+
+### Un champ dans plusieurs langues
+
+Un champ propre au site — `tagline` `slogan` `category` `description` `basedOn` `posterAlt` `accent` `taglineEn` `categoryEn` `descriptionEn` `posterAltEn` — s'écrit
+une fois, ou **par langue** : sous le champ, une ligne par langue, son étiquette (`fr`, `en`, `pt-BR`,
+comme les fichiers du manuel) puis sa valeur, du type du champ. **C'est la forme à employer** pour un
+texte du produit, en français et en anglais :
+
+```yaml
+tagline:
+  fr: La phrase en français.
+  en: The sentence in English.
+description:
+  fr:
+    - Le premier paragraphe.
+  en:
+    - The first paragraph.
+    - The second one.
+```
+
+La page du produit et sa tuile sur l'accueil portent toutes les langues, et le lecteur en voit une,
+comme pour le manuel (§ 7) : celle qu'il a choisie avec le bouton des langues, sinon celle de son
+navigateur, sinon l'anglais ; un champ qui n'a pas cette langue montre une langue qu'il a. Le README
+de l'organisation écrit toutes les langues d'une accroche, séparées par ` / `. Un champ écrit une
+fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
+dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
+écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
+du moteur (`name` `section` `status` `poster` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
+
+**Les champs anglais de la transition** — `taglineEn`, `categoryEn`, `descriptionEn`, `posterAltEn`
+— sont encore lus : chacun vaut la version anglaise de son champ (`tagline`…), écrit une fois, qui
+vaut alors sa version française. Ils seront retirés : passe ta fiche à la forme par langue, puis
+supprime-les. Un champ écrit par langue qui a déjà son `en` le garde ; sinon le champ anglais le
+complète.
 
 ### Les sections et les statuts
 
