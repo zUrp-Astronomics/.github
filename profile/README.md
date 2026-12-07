@@ -29,7 +29,7 @@ Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés
 <table>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/berserker/"><img src="https://zurp-astronomics.github.io/brand/posters/berserker.webp" alt="Berserker poster" width="100"></a></td>
-<td><b><a href="https://zurp-astronomics.github.io/berserker/">Berserker</a></b> — A harmonic equatorial mount in the ZWO AM3 class, fully 3D printed, at half the weight — built to carry a C5 or a C6. <a href="https://github.com/zUrp-Astronomics/Berserker"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
+<td><b><a href="https://zurp-astronomics.github.io/berserker/">Berserker</a></b> — Une monture équatoriale harmonique de la classe ZWO AM3, entièrement imprimée en 3D, deux fois plus légère — taillée pour porter un C5 ou un C6. / A harmonic equatorial mount in the ZWO AM3 class, fully 3D printed, at half the weight — built to carry a C5 or a C6. <a href="https://github.com/zUrp-Astronomics/Berserker"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a></td>
 </tr>
 <tr>
 <td width="112"><a href="https://zurp-astronomics.github.io/kaiju/"><img src="https://zurp-astronomics.github.io/brand/posters/kaiju.webp" alt="Kaiju poster" width="100"></a></td>

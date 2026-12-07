@@ -8,7 +8,7 @@ Comparison: with the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/
 
 | Product | Slug | Origin | Source link | Artifacts | Manual |
 | --- | --- | --- | --- | --- | --- |
-| Berserker | `berserker` | repository Berserker | https://github.com/zUrp-Astronomics/Berserker | no release artifact | manual overview en |
+| Berserker | `berserker` | repository Berserker | https://github.com/zUrp-Astronomics/Berserker | no release artifact | manual overview en/fr |
 | Kaiju | `kaiju` | repository Kaiju | https://github.com/zUrp-Astronomics/Kaiju | no release artifact | manual overview en/fr |
 | Cyclops | `cyclops` | repository Cyclops | https://github.com/zUrp-Astronomics/Cyclops | no release artifact | no manual |
 | Maelstrom | `maelstrom` | repository Maelstrom | https://github.com/zUrp-Astronomics/Maelstrom | no release artifact | manual assembly en/fr, setup en/fr |
