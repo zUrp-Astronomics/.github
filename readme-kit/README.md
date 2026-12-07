@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-03
+**Dernière révision** : 2026-12-07
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -689,10 +689,6 @@ Dans l'ordre d'une fiche :
 - **`basedOn`** — facultatif ; `text`.
 - **`posterAlt`** — **attendu** ; `text`.
 - **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
-- **`taglineEn`** — facultatif ; `text` (« the English of `tagline`, read during the transition: write `tagline` by language »).
-- **`categoryEn`** — facultatif ; `text` (« the English of `category`, read during the transition: write `category` by language »).
-- **`descriptionEn`** — facultatif ; `list` de `text`.
-- **`posterAltEn`** — facultatif ; `text` (« the English of `posterAlt`, read during the transition: write `posterAlt` by language »).
 
 - **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
   produit du site (ci-dessous, « Ce qui retire un produit »).
@@ -711,7 +707,7 @@ la dernière release, la licence, le manuel (§ 7).
 
 ### Un champ dans plusieurs langues
 
-Un champ propre au site — `tagline` `slogan` `category` `description` `basedOn` `posterAlt` `accent` `taglineEn` `categoryEn` `descriptionEn` `posterAltEn` — s'écrit
+Un champ propre au site — `tagline` `slogan` `category` `description` `basedOn` `posterAlt` `accent` — s'écrit
 une fois, ou **par langue** : sous le champ, une ligne par langue, son étiquette (`fr`, `en`, `pt-BR`,
 comme les fichiers du manuel) puis sa valeur, du type du champ. **C'est la forme à employer** pour un
 texte du produit, en français et en anglais :
@@ -736,12 +732,6 @@ fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jama
 dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
 écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
 du moteur (`name` `section` `status` `poster` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
-
-**Les champs anglais de la transition** — `taglineEn`, `categoryEn`, `descriptionEn`, `posterAltEn`
-— sont encore lus : chacun vaut la version anglaise de son champ (`tagline`…), écrit une fois, qui
-vaut alors sa version française. Ils seront retirés : passe ta fiche à la forme par langue, puis
-supprime-les. Un champ écrit par langue qui a déjà son `en` le garde ; sinon le champ anglais le
-complète.
 
 ### Les sections et les statuts
 
