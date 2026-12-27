@@ -338,10 +338,10 @@
         ]
       },
       "posterAlt": {
-        "fr": "Affiche de Kaiju sur une plaque crème usée et écaillée : un kaiju mécanique cuirassé d'or et d'acier, aux yeux dorés luminescents, rugit devant une pâle pleine lune, une main griffue tendue en avant, entre des rayons dorés et des croquis techniques de lui-même, au-dessus du slogan « Over-engineered by principle ».",
-        "en": "Kaiju poster on a worn, chipped cream plate: a gold-and-steel armoured mechanical kaiju with glowing golden eyes roars in front of a pale full moon, one clawed hand thrust forward, between golden rays and blueprint sketches of itself, above the slogan “Over-engineered by principle”."
+        "fr": "Affiche de Kaiju en aplats rouge, crème et bleu, au cadre crème usé et écaillé : un kaiju mécanique en armure rivetée, au dos hérissé de plaques rouges et à l'œil étincelant, rugit devant une pâle pleine lune, une patte griffue tendue en avant, entre des rayons rouges et des croquis techniques sur fond bleu, au-dessus de son nom en grandes lettres rouges et du slogan « Over-engineered by principle ».",
+        "en": "Kaiju poster in flat red, cream and blue, with a worn, chipped cream border: a mechanical kaiju in riveted armour, its back bristling with red plates and its eye glinting, roars in front of a pale full moon, one clawed paw reaching forward, between red rays and blueprint sketches on a blue background, above its name in large red letters and the slogan “Over-engineered by principle”."
       },
-      "accent": "#d0913b",
+      "accent": "#ec2214",
       "repo": "https://github.com/zUrp-Astronomics/Kaiju",
       "release": null,
       "license": {
