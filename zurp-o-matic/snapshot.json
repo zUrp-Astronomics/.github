@@ -38,7 +38,7 @@
         "fr": "Affiche Basilisk sur plaque crème usée : un serpent mécanique aux épines vertes, crocs sortis devant la pleine lune et des plans techniques.",
         "en": "Basilisk poster on a worn cream plate: a mechanical snake with green spines, fangs bared in front of the full moon and technical drawings."
       },
-      "accent": "#05b40e",
+      "accent": "#07d602",
       "repo": "https://github.com/zUrp-Astronomics/Basilisk",
       "release": {
         "tag": "v1.0.0",
@@ -535,10 +535,10 @@
       },
       "basedOn": "TeenAstro",
       "posterAlt": {
-        "fr": "Affiche d'Unicorn sur une plaque crème usée et écaillée : une licorne mécanique cabrée, avec des plaques d'armure crème, des engrenages en laiton, une corne violette en spirale, un œil violet lumineux et une crinière pourpre ondoyante, devant la pleine lune, de profonds rayons violets et des croquis de plan d'une tête de cheval, au-dessus du slogan « Small but effective ».",
-        "en": "Unicorn poster on a worn, chipped cream plate: a rearing mechanical unicorn with cream armour plates, brass gears, a spiralled violet horn, a glowing violet eye and a flowing purple mane, in front of the full moon, deep violet rays and blueprint sketches of a horse head, above the slogan “Small but effective”."
+        "fr": "Affiche d'Unicorn au bord crème usé et écaillé : une licorne mécanique cabrée, avec des plaques d'armure crème rivetées, des engrenages apparents, une corne en spirale crème et violette, un œil violet lumineux et une crinière violette ondoyante, devant la pleine lune, sur un fond de plan technique bleu nuit traversé de rayons violets, au-dessus du nom « Unicorn » en grandes lettres rouges et du slogan « Small but effective ».",
+        "en": "Unicorn poster with a worn, chipped cream border: a rearing mechanical unicorn with riveted cream armour plates, exposed gears, a spiralled cream and violet horn, a glowing violet eye and a flowing violet mane, in front of the full moon, on a midnight-blue blueprint background crossed by violet rays, above the name “Unicorn” in large red letters and the slogan “Small but effective”."
       },
-      "accent": "#6109aa",
+      "accent": "#7505bd",
       "repo": "https://github.com/zUrp-Astronomics/Unicorn",
       "release": null,
       "license": {
