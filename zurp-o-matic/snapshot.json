@@ -403,10 +403,10 @@
         ]
       },
       "posterAlt": {
-        "fr": "Affiche de Kraken sur une plaque crème usée et écaillée : un kraken mécanique plaqué bleu canard, à l'œil doré, enroule ses tentacules rivetés, garnis de ventouses d'acier, hors de vagues déferlantes devant la pleine lune, des rayons bleu canard et des croquis de plans, au-dessus du slogan « Power to the people ».",
-        "en": "Kraken poster on a worn, chipped cream plate: a teal-plated mechanical kraken with a golden eye coils its riveted tentacles, lined with steel suckers, out of crashing waves in front of the full moon, teal rays and blueprint sketches, above the slogan “Power to the people”."
+        "fr": "Affiche de Kraken sur une plaque crème usée et écaillée : un kraken mécanique aux plaques rivetées bleu canard et crème, à la carapace pointue hérissée d'épines et à l'œil doré, surgit de vagues déferlantes, un tentacule garni de gros tubes d'acier au premier plan, devant la pleine lune, des rayons bleu canard et des croquis de plans, au-dessus du slogan « Power to the people ».",
+        "en": "Kraken poster on a worn, chipped cream plate: a mechanical kraken with riveted teal and cream plates, a pointed shell bristling with spikes and a golden eye rises out of crashing waves, a tentacle lined with large steel tubes in the foreground, in front of the full moon, teal rays and blueprint sketches, above the slogan “Power to the people”."
       },
-      "accent": "#0d7268",
+      "accent": "#03aaa2",
       "repo": "https://github.com/zUrp-Astronomics/Kraken",
       "release": null,
       "license": {
