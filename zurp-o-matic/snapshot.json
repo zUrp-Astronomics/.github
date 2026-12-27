@@ -290,10 +290,10 @@
       },
       "basedOn": "diofinder",
       "posterAlt": {
-        "fr": "Affiche de Cyclops sur une plaque crème usée et écaillée : un géant mécanique massif, aux plaques d'armure jaunes et acier hérissées de pointes, un unique objectif jaune lumineux en guise d'œil, se dresse devant la pleine lune, des rayons jaunes et des esquisses de plans de lui-même, au-dessus du slogan « One eye to find them all ».",
-        "en": "Cyclops poster on a worn, chipped cream plate: a hulking mechanical giant in yellow and steel armour plates bristling with spikes, a single glowing yellow lens for an eye, looms in front of the full moon, yellow rays and blueprint sketches of itself, above the slogan “One eye to find them all”."
+        "fr": "Affiche de Cyclops sur une plaque crème usée et écaillée : un géant mécanique massif, à l'armure jaune et crème hérissée de pointes, avec pour œil unique un objectif au diaphragme à lamelles, un point de lumière en son centre, se dresse devant la pleine lune, des rayons jaunes et des esquisses de plans de lui-même, au-dessus du slogan « One eye to find them all ».",
+        "en": "Cyclops poster on a worn, chipped cream plate: a hulking mechanical giant in yellow and cream armour bristling with spikes, its single eye a lens with a bladed iris diaphragm and a point of light at its centre, looms in front of the full moon, yellow rays and blueprint sketches of itself, above the slogan “One eye to find them all”."
       },
-      "accent": "#fbd102",
+      "accent": "#fdd302",
       "repo": "https://github.com/zUrp-Astronomics/Cyclops",
       "release": null,
       "license": {
