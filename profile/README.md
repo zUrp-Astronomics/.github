@@ -18,7 +18,7 @@
 
 ## 👋 Hi here
 
-Welcome to DIY hell. L'astro est une pute. Des secondes d'arc, les doigts gelés, du matériel au prix de la contrebande. On fabrique le nôtre. Le haut de gamme peut commencer à transpirer.
+Welcome to DIY hell. L'astro vous déteste. Des secondes d'arc, les doigts gelés, du matériel au prix de la contrebande. On fabrique le nôtre. Le haut de gamme peut commencer à transpirer.
 
 ## 🚀 Projects
 
