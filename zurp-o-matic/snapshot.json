@@ -452,10 +452,10 @@
       },
       "basedOn": "Cam86 / Cam87",
       "posterAlt": {
-        "fr": "Affiche de Maelstrom sur une plaque crème usée et écaillée : un colossal serpent de mer mécanique, en plaques d'acier crème rivetées, surgit des vagues, sa gueule ronde ouverte comme une turbine dont les lames tournent en spirale vers un cœur bleu lumineux, devant la pleine lune, avec des rayons bleu glacier et des croquis de plans techniques, au-dessus du slogan « Pull the sky in ».",
-        "en": "Maelstrom poster on a worn, chipped cream plate: a colossal mechanical sea serpent of riveted cream steel plates surges out of the waves, its round maw open like a turbine whose blades spiral toward a glowing blue core, in front of the full moon, with ice-blue rays and blueprint sketches, above the slogan “Pull the sky in”."
+        "fr": "Affiche de Maelstrom sur une plaque crème usée et écaillée : un colossal serpent de mer mécanique, en plaques d'acier crème rivetées, dresse sa gueule ronde, ouverte comme une turbine dont les lames tournent en spirale vers un cœur bleu lumineux, devant la pleine lune, avec des rayons bleu glacier et des croquis de plans techniques, au-dessus du slogan « Pull the sky in ».",
+        "en": "Maelstrom poster on a worn, chipped cream plate: a colossal mechanical sea serpent of riveted cream steel plates rears its round maw, open like a turbine whose blades spiral toward a glowing blue core, in front of the full moon, with ice-blue rays and blueprint sketches, above the slogan “Pull the sky in”."
       },
-      "accent": "#01d7fd",
+      "accent": "#03defd",
       "repo": "https://github.com/zUrp-Astronomics/Maelstrom",
       "release": null,
       "license": {
