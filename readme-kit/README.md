@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-27
+**Dernière révision** : 2026-12-29
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -727,8 +727,8 @@ description:
 La page du produit et sa tuile sur l'accueil portent toutes les langues, et le lecteur en voit une,
 comme pour le manuel (§ 7) : celle qu'il a choisie avec le bouton des langues, sinon celle de son
 navigateur, sinon l'anglais ; un champ qui n'a pas cette langue montre une langue qu'il a. Le README
-de l'organisation écrit toutes les langues d'une accroche, séparées par ` / `. Un champ écrit une
-fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
+de l'organisation montre l'anglais d'une accroche, ou la première langue écrite s'il manque. Un champ écrit
+une fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
 dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
 écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
 du moteur (`name` `section` `status` `poster` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
@@ -737,10 +737,10 @@ du moteur (`name` `section` `status` `poster` `kinds` `custom` `url` `docs` ) s'
 
 `section:` est l'une des sections du catalogue, dans leur ordre :
 
-- `mounts` — Montures
-- `cameras` — Caméras
-- `gadgets` — Accessoires
-- `future` — À venir
+- `mounts` — Mounts
+- `cameras` — Cameras
+- `gadgets` — Accessories
+- `future` — Coming soon
 
 `status:` est l'un de `wip`, `future`, `released`. Le statut s'écrit à la
 main : il n'est jamais déduit des releases. `released` est le statut
