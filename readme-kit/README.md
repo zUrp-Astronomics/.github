@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-29
+**Dernière révision** : 2026-12-30
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -39,16 +39,29 @@ est la plus récente vient en tête ; les produits sans release suivent, par ord
 ## 2. En-tête et pied de page de README de chaque produit
 
 Pour chaque produit, copie le bloc de `repos/<produit>.md` (ce dossier) **en tête** du `README.md`
-de son dépôt, **une seule fois**. Le bloc va du commentaire `<!-- zurp-readme-header:begin … -->` au commentaire
-`<!-- zurp-readme-header:end -->`, tous deux inclus. Il ne contient que des adresses, dont le contenu est servi
-ailleurs : **il se met à jour seul** quand le site se reconstruit (release publiée dans un dépôt,
-`9_Assets/` modifié). Ne le recolle pas, ne le modifie pas : le build vérifie qu'il est collé tel
-quel (§ 8). Le texte du README (titre, présentation, documentation) s'écrit à la main sous le
-bloc, comme dans tout dépôt.
+de son dépôt. Le bloc va du commentaire `<!-- zurp-readme-header:begin … -->` au commentaire
+`<!-- zurp-readme-header:end -->`, tous deux inclus. Il ne contient que des adresses, dont le contenu est tenu à
+jour ailleurs : ses badges **se mettent à jour seuls** quand le site se reconstruit (release publiée
+dans un dépôt, `9_Assets/` modifié). Ne le modifie pas : le build vérifie qu'il est collé tel quel
+(§ 8). Le texte du README (titre, présentation, documentation) s'écrit à la main sous le bloc, comme
+dans tout dépôt.
+
+**Quand le recoller.** Le bloc porte le chemin de l'image qu'il montre. Une fois collé, il se recolle
+donc quand la fiche nomme une autre image pour lui, et seulement alors :
+
+- tu ajoutes, changes ou retires `readmeImage:` ;
+- sans `readmeImage:`, tu ajoutes, changes ou retires `poster:`.
+
+Le nouveau bloc est dans `repos/<produit>.md` après le déploiement du site qui suit : colle-le à la
+place de l'ancien. C'est la seule exception au « never again » de son commentaire d'ouverture.
+Remplacer le fichier de l'image sous le même nom ne demande rien.
 
 Dans l'ordre :
 
-- **L'affiche** du produit, le fichier de `9_Assets/` que nomme le champ `poster:` de sa fiche, dans le dépôt lui-même, en chemin relatif : elle s'affiche aussi dans un clone hors ligne. Elle mène à la page du produit sur le site.
+- **L'image** : celle que nomme le champ `readmeImage:` de la fiche, sinon **l'affiche** du produit,
+  celle que nomme son champ `poster:`. C'est un fichier de `9_Assets/`, dans le dépôt lui-même, en
+  chemin relatif : elle s'affiche aussi dans un clone hors ligne. Elle mène à la page du produit sur
+  le site.
 - **Le badge de statut**, dessiné par shields.io depuis `https://zurp-astronomics.github.io/brand/status/<produit>.json`, que le site réécrit à
   chaque build : le statut du produit et, s'il en a une, le tag de sa dernière release.
 - **Le badge de licence logicielle**, `https://zurp-astronomics.github.io/brand/badges/<produit>/software.svg`, dessiné par le site à chaque build :
@@ -64,6 +77,22 @@ fichier, sans toucher au README. La page du produit sur le site porte les mêmes
 tampons, « Logiciel · … » et « Matériel · … » en français, « Software · … » et « Hardware · … » en
 anglais.
 
+**Montrer une autre image que l'affiche.** Une photo de l'engin construit, ou une capture de son
+interface : pose le fichier dans `9_Assets/` et nomme-le dans la fiche par `readmeImage:`, son chemin
+dans ce dossier (`readmeImage: photos/engin.webp` pour `9_Assets/photos/engin.webp`). Ses règles sont
+celles de `poster:` : un chemin sans `/` en tête ni `..`, une image au format
+`.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`. Puis recolle le bloc (ci-dessus) : il montre cette image à la place de l'affiche, en plus grand. **Le site, lui, garde
+l'affiche** : la page du produit, sa tuile et sa carte d'aperçu (§ 3) ne montrent jamais l'image de
+`readmeImage:`. Le champ est facultatif : sans lui, le bloc montre l'affiche, et rien n'est signalé.
+
+**Si cette image manque** — le fichier est absent, illisible, hors de `9_Assets/` ou d'un autre
+format —, le produit est publié quand même, le bloc de `repos/<produit>.md` montre l'affiche (aucune
+image pour un produit sans affiche), et le rapport du catalogue le signale (§ 9) : « Images of a
+README header left out » pour un fichier absent ou illisible, « Fields of a sheet left out,
+ill-formed » pour un chemin ou un format refusé. Un README où le bloc est déjà collé avec cette image
+est alors signalé comme différent (§ 8) : ne recolle rien, remets l'image en état au chemin que porte
+le bloc, et les deux avis disparaissent au build suivant.
+
 GitHub met en cache les images des README : après un build, un badge peut montrer l'ancienne valeur
 pendant quelques minutes.
 
@@ -78,8 +107,8 @@ dernière fois, par ce bloc.
 **à la fin** du `README.md` de chaque dépôt, après les deux parties de langue, **une seule fois**. Le
 bloc va du commentaire `<!-- zurp-readme-footer:begin … -->` au commentaire `<!-- zurp-readme-footer:end -->`, tous
 deux inclus. Il **remplace la signature écrite à la main** : un README n'a pas d'autre signature.
-Comme l'en-tête, il ne contient que des adresses, et il **se met à jour seul** : ne le recolle pas,
-ne le modifie pas. Dans l'ordre :
+Il ne contient que des adresses, et il **se met à jour seul** : lui ne se recolle jamais. Ne le
+modifie pas. Dans l'ordre :
 
 - **La plaque émaillée** zUrp Astronomics, https://zurp-astronomics.github.io/brand/zurp-plate.webp, la photo de l'en-tête du site. Elle mène
   au site.
@@ -665,8 +694,10 @@ même en mode strict. Les avis sont dans le résumé du job `build` du déploiem
 
 **La comparaison est faite à l'identique** : un écart est un écart, même dans un commentaire, même
 dans une fin de ligne. Un bloc est « retouché » quand le `README.md` en porte la première ou la
-dernière ligne, mais pas le bloc entier ; « absent » sinon. Pour effacer l'avis, recolle le bloc, ou
-recopie le workflow, tel quel.
+dernière ligne, mais pas le bloc entier ; « absent » sinon. C'est aussi ce que dit l'avis quand la
+fiche nomme une autre image et que l'ancien bloc est encore en place (§ 2, « Quand le recoller »).
+Pour effacer l'avis, remets le bloc, ou recopie le workflow, tel quel — sauf quand l'image de
+`readmeImage:` manque : c'est elle qu'il faut réparer (§ 2, « Si cette image manque »).
 
 ## 9. La fiche d'un produit : la norme, et ce qui arrive hors norme
 
@@ -685,6 +716,7 @@ Dans l'ordre d'une fiche :
 - **`section`** — **obligatoire** ; `text`, l'un de `mounts`, `cameras`, `gadgets`, `future`.
 - **`status`** — **obligatoire** ; `text`, l'un de `wip`, `future`, `released`.
 - **`poster`** — facultatif ; `text`, le chemin d'une image de `9_Assets/` (sans `/` en tête, sans `..`), au format `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`.
+- **`readmeImage`** — facultatif ; `text` (« the image the header of its README shows in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster »).
 - **`kinds`** — facultatif ; `list` de `text` (« the natures of the project, each one of `hardware`, `firmware`, `software`, `web`, `custom` — an empty list declares none »).
 - **`custom`** — facultatif ; `text` (« what the project is, the label of the nature `custom`: written when `kinds` holds `custom`, and only then »).
 - **`url`** — facultatif ; `text` (« an https:// URL, the page of the project »).
@@ -738,7 +770,7 @@ de l'organisation montre l'anglais d'une accroche, ou la première langue écrit
 une fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
 dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
 écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
-du moteur (`name` `section` `status` `poster` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
+du moteur (`name` `section` `status` `poster` `readmeImage` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
 
 ### Les sections et les statuts
 
@@ -769,15 +801,19 @@ silence :
   statut de sa page porte la valeur écrite ; le badge de statut de son README (§ 2) aussi, en gris.
 - **Un champ attendu absent**, ou écrit vide : le produit est publié sans ce champ.
 - **Un champ mal formé** — d'un autre type, un texte vide ou qui ne suit pas son expression
-  régulière, une liste vide, une adresse qui n'est pas `https://`, une affiche hors de
-  `9_Assets/` ou d'un format non admis —, attendu ou facultatif : il est retiré, et le
-  produit est publié sans lui. Un champ obligatoire mal formé, lui, retire le produit (ci-dessous).
+  régulière, une liste vide, une adresse qui n'est pas `https://`, une affiche ou une image de
+  `readmeImage` hors de `9_Assets/` ou d'un format non admis —, attendu ou facultatif : il
+  est retiré, et le produit est publié sans lui. Un champ obligatoire mal formé, lui, retire le produit (ci-dessous).
 - **Un champ que la fiche n'a pas à porter** — inconnu (une faute de frappe, le champ d'une autre
   organisation) ou que le site déduit (le slug, la release…) — : il est ignoré, le produit est
   publié.
 - **Pas d'affiche** — aucune déclarée, un fichier absent, ou des octets qui ne sont pas une image —
   : le produit est publié sans affiche. Sa page montre son nom en titre, sa tuile de la page
-  d'accueil n'a pas d'image, et sa carte d'aperçu (§ 3) est dessinée sans elle.
+  d'accueil n'a pas d'image, et sa carte d'aperçu (§ 3) est dessinée sans elle. L'en-tête de son
+  README n'a pas d'image non plus, sauf si la fiche en nomme une par `readmeImage` (§ 2).
+- **L'image de `readmeImage` manque** — un fichier absent, ou des octets qui ne sont pas une image — :
+  le produit est publié, et l'en-tête de son README montre l'affiche (§ 2). Rien ne change sur le
+  site, qui ne montre jamais cette image. Ne pas déclarer `readmeImage` n'est pas un écart.
 
 Un champ absent ou retiré n'est affiché nulle part : la page du produit, sa tuile et sa carte
 d'aperçu n'ont rien à sa place. Deux exceptions, des replis du site : sans `accent`, la page et la
@@ -788,9 +824,9 @@ alternatif, sur sa page comme sur sa tuile.
 du site, onglet **Actions**), qui nomme le dépôt, la fiche et le champ, la valeur écrite et celles
 de la liste pour une section ou un statut : « Sections or statuses out of the vocabulary », « Fields
 of a sheet expected and missing », « Fields of a sheet left out, ill-formed », « Fields of a sheet
-ignored, unknown or deduced », « Products without a poster ». **Un avis n'arrête jamais le build**
-hors du mode strict. Le mode strict est la clé `strict` de la configuration du site, publiée telle
-quelle à <https://raw.githubusercontent.com/zUrp-Astronomics/.github/HEAD/readme-kit/check/zurp-o-matic.yml> : quand elle vaut `true`, chacun de ces écarts,
+ignored, unknown or deduced », « Products without a poster », « Images of a README header left out ».
+**Un avis n'arrête jamais le build** hors du mode strict. Le mode strict est la clé `strict` de la
+configuration du site, publiée telle quelle à <https://raw.githubusercontent.com/zUrp-Astronomics/.github/HEAD/readme-kit/check/zurp-o-matic.yml> : quand elle vaut `true`, chacun de ces écarts,
 sauf un champ ignoré, fait échouer le build, et rien n'est publié.
 
 Une faute de frappe se corrige dans la fiche. Une section, un statut ou un champ que le projet veut
@@ -831,8 +867,8 @@ Un produit n'est pas publié dans ces cas, et seulement dans ceux-là :
 
 Le rapport le dit dans « Products skipped (not published) », chaque problème nommant le dépôt et le
 champ ; hors du mode strict, le build publie les autres produits. Rien d'autre ne retire un
-produit : ni une valeur hors de la liste, ni un champ attendu absent, ni l'affiche, ni les natures.
-Corrige la fiche : le produit revient au build suivant.
+produit : ni une valeur hors de la liste, ni un champ attendu absent, ni l'affiche, ni l'image de
+`readmeImage`, ni les natures. Corrige la fiche : le produit revient au build suivant.
 
 ### Les natures d'un projet
 

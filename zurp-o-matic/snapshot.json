@@ -1,5 +1,5 @@
 {
-  "contract": 13,
+  "contract": 14,
   "source": "github",
   "org": "zUrp-Astronomics",
   "read": "GitHub (zUrp-Astronomics, authenticated)",
@@ -174,7 +174,8 @@
         ]
       },
       "posterPath": "9_Assets/basilisk.webp",
-      "posterFile": "basilisk.webp"
+      "posterFile": "basilisk.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "berserker",
@@ -261,7 +262,8 @@
         ]
       },
       "posterPath": "9_Assets/berserker.webp",
-      "posterFile": "berserker.webp"
+      "posterFile": "berserker.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "cyclops",
@@ -306,7 +308,8 @@
       },
       "manual": null,
       "posterPath": "9_Assets/cyclops.webp",
-      "posterFile": "cyclops.webp"
+      "posterFile": "cyclops.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "kaiju",
@@ -375,7 +378,8 @@
         "images": []
       },
       "posterPath": "9_Assets/kaiju.webp",
-      "posterFile": "kaiju.webp"
+      "posterFile": "kaiju.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "kraken",
@@ -419,7 +423,8 @@
       },
       "manual": null,
       "posterPath": "9_Assets/kraken.webp",
-      "posterFile": "kraken.webp"
+      "posterFile": "kraken.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "maelstrom",
@@ -506,7 +511,8 @@
         "images": []
       },
       "posterPath": "9_Assets/maelstrom.webp",
-      "posterFile": "maelstrom.webp"
+      "posterFile": "maelstrom.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "unicorn",
@@ -551,7 +557,8 @@
       },
       "manual": null,
       "posterPath": "9_Assets/unicorn.webp",
-      "posterFile": "unicorn.webp"
+      "posterFile": "unicorn.webp",
+      "readmeImagePath": null
     },
     {
       "slug": "wraith",
@@ -595,14 +602,25 @@
       },
       "manual": null,
       "posterPath": "9_Assets/wraith.webp",
-      "posterFile": "wraith.webp"
+      "posterFile": "wraith.webp",
+      "readmeImagePath": null
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 13, this engine compares contract 14 only — comparison impossible, nothing compared"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-Astronomics/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 8
+    "state": "impossible",
+    "products": null
   }
 }
