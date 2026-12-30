@@ -584,7 +584,7 @@ Il en va de même d'un champ de la fiche écrit par langue (§ 9).
   dépasserait encore, une fois réencodée, est servie moins fine, puis moins large —, mais elle
   alourdit le dépôt : vise moins de 1 Mo, 1600 px de large au plus (le site ne sert pas plus large).
 - **Une image absente, hors de `9_Assets/` ou illisible n'est pas affichée**, et elle est signalée.
-  Le reste du manuel est publié.
+  Un lien qui ne contenait qu'elle disparaît avec elle. Le reste du manuel est publié.
 
 ### Le bloc Install dans Setup
 
