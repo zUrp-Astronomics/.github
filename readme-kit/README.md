@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2026-12-30
+**Dernière révision** : 2027-01-01
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -35,6 +35,32 @@ site, lui, est déjà déployé à ce moment-là.
 du produit sur le site (`https://zurp-astronomics.github.io/<produit>/`). Le petit badge **GitHub** placé après l'accroche, et
 lui seul, mène au dépôt du produit. Dans une section, le produit dont la release
 est la plus récente vient en tête ; les produits sans release suivent, par ordre alphabétique.
+
+**L'image de chaque projet : `icon:`.** La miniature d'un projet, dans cette liste, est l'image que
+nomme le champ `icon:` de sa fiche. **La norme de l'organisation est d'y nommer l'affiche**, le même
+fichier que `poster:` :
+
+```yaml
+poster: affiche.png
+icon: affiche.png
+```
+
+Deux champs, un seul fichier : c'est voulu, et rien n'est signalé. Le champ peut aussi nommer une
+autre image, une icône à part.
+
+- **Le fichier** est dans `9_Assets/`, et le champ porte son chemin dans ce dossier, sans `/` en tête ni
+  `..` (`icon: images/icone.png` pour `9_Assets/images/icone.png`). Il s'écrit une seule fois, sans
+  langues.
+- **Les formats** : `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`. Un fond transparent le reste.
+- **La taille affichée** : 100 px de large, l'image entière, dans ses proportions. Le site en sert une
+  copie allégée : le poids et les dimensions du fichier sont libres.
+- **Rien d'autre ne change** : ni le site (la page du produit, sa tuile, sa carte d'aperçu), ni le
+  bloc d'en-tête du README de ton dépôt (§ 2), qui n'est pas à recoller.
+- **Sans le champ**, la liste montre l'affiche, et rien n'est signalé.
+- **Si l'image manque** — un fichier absent ou illisible, un chemin ou un format refusé, un champ écrit
+  par langue —, le produit est publié et la liste montre l'affiche, ou aucune image pour un produit
+  sans affiche. Le rapport du catalogue le signale (§ 9). Le contrôle lancé dans ton dépôt (§ 8), lui,
+  ne voit pas une image d'`icon:` absente ou mal nommée : regarde le rapport.
 
 ## 2. En-tête et pied de page de README de chaque produit
 
@@ -718,8 +744,9 @@ contrôle, installe le contrôle, ou remets sa ligne telle quelle, comme suit.
 ### Le contrôle, dans la CI de ton dépôt
 
 Le contrôle dit, dans la CI de ton dépôt, ce que le build du site fera de lui, sans attendre ce build.
-À chaque run, il lit ta fiche, les images qu'elle nomme, ton manuel et tes natures avec le code du
-site, puis compare ton dépôt à ce kit, comme ci-dessus.
+À chaque run, il lit ta fiche, les images que nomment `poster:` et `readmeImage:`, ton manuel et tes
+natures avec le code du site, puis compare ton dépôt à ce kit, comme ci-dessus. **Il ne lit pas
+l'image d'`icon:`** (§ 1) : absente, illisible ou mal nommée, seul le rapport du build du site le dit.
 
 - **Il échoue** quand le build retirerait le produit du site (§ 9, « Ce qui retire un produit du
   site »), en nommant le fichier et le champ.
@@ -777,6 +804,7 @@ Dans l'ordre d'une fiche :
 - **`basedOn`** — facultatif ; `text`.
 - **`posterAlt`** — **attendu** ; `text`.
 - **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
+- **`icon`** — facultatif ; `text` (« the image the organisation README shows for the project, by its path in 9_Assets/: the same file as poster, by the norm; written once, never by language »).
 
 - **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
   produit du site (ci-dessous, « Ce qui retire un produit »).
@@ -795,10 +823,9 @@ la dernière release, la licence, le manuel (§ 7).
 
 ### Un champ dans plusieurs langues
 
-Un champ propre au site — `tagline` `slogan` `category` `description` `basedOn` `posterAlt` `accent` — s'écrit
-une fois, ou **par langue** : sous le champ, une ligne par langue, son étiquette (`fr`, `en`, `pt-BR`,
-comme les fichiers du manuel) puis sa valeur, du type du champ. **C'est la forme à employer** pour un
-texte du produit, en français et en anglais :
+Un champ propre au site, sauf `icon`, s'écrit une fois, ou **par langue** : sous le champ, une ligne
+par langue, son étiquette (`fr`, `en`, `pt-BR`, comme les fichiers du manuel) puis sa valeur, du type
+du champ. **C'est la forme à employer** pour un texte du produit, en français et en anglais :
 
 ```yaml
 tagline:
@@ -819,7 +846,7 @@ de l'organisation montre l'anglais d'une accroche, ou la première langue écrit
 une fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
 dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
 écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
-du moteur (`name` `section` `status` `poster` `readmeImage` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
+du moteur (`name` `section` `status` `poster` `readmeImage` `kinds` `custom` `url` `docs` ) et `icon` s'écrivent une fois.
 
 ### Les sections et les statuts
 
@@ -868,6 +895,10 @@ par la casse (`Released` pour `released`) est ramené à la forme de la liste, s
 - **L'image de `readmeImage` manque** — un fichier absent, ou des octets qui ne sont pas une image — :
   le produit est publié, et l'en-tête de son README montre l'affiche (§ 2). Rien ne change sur le
   site, qui ne montre jamais cette image. Ne pas déclarer `readmeImage` n'est pas un écart.
+- **L'image d'`icon` ne peut pas être montrée** — un fichier absent, des octets qui ne sont pas une
+  image, un chemin ou un format refusé, un champ écrit par langue — : le produit est publié, et sa
+  ligne du README de l'organisation montre l'affiche (§ 1). C'est un avis, qui ne fait jamais échouer
+  le build, même en mode strict. Ne pas déclarer `icon` n'est pas un écart.
 
 Un champ absent ou retiré n'est affiché nulle part : la page du produit, sa tuile et sa carte
 d'aperçu n'ont rien à sa place. Deux exceptions, des replis du site : sans `accent`, la page et la
@@ -879,10 +910,12 @@ du site, onglet **Actions**), qui nomme le dépôt, la fiche et le champ, la val
 de la liste pour une section ou un statut : « Sections or statuses out of the vocabulary », « Fields
 of a sheet expected and missing », « Fields of a sheet left out, ill-formed », « Fields of a sheet
 ignored, unknown or deduced », « Posters declared and left out, absent or undecodable », « Products
-that declare no poster, optional », « Images of a README header left out ».
+that declare no poster, optional », « Images of a README header left out », et « Notices of the
+organisation » pour l'image d'`icon`.
 **Un avis n'arrête jamais le build** hors du mode strict. Le mode strict est la clé `strict` de la
 configuration du site, publiée telle quelle à <https://raw.githubusercontent.com/zUrp-Astronomics/.github/HEAD/readme-kit/check/zurp-o-matic.yml> : quand elle vaut `true`, chacun de ces écarts,
-sauf un champ ignoré et une affiche non déclarée, fait échouer le build, et rien n'est publié.
+sauf un champ ignoré et une affiche non déclarée, fait échouer le build, et rien n'est publié ;
+l'image d'`icon` qui ne peut pas être montrée non plus ne l'arrête pas.
 
 Une faute de frappe se corrige dans la fiche. Une section, un statut ou un champ que le projet veut
 voir dans la norme se demande, selon la règle qui suit.
@@ -923,7 +956,7 @@ Un produit n'est pas publié dans ces cas, et seulement dans ceux-là :
 Le rapport le dit dans « Products skipped (not published) », chaque problème nommant le dépôt et le
 champ ; hors du mode strict, le build publie les autres produits. Rien d'autre ne retire un
 produit : ni une valeur hors de la liste, ni un champ attendu absent, ni l'affiche, ni l'image de
-`readmeImage`, ni les natures. Corrige la fiche : le produit revient au build suivant.
+`readmeImage` ou d'`icon`, ni les natures. Corrige la fiche : le produit revient au build suivant.
 
 ### Les natures d'un projet
 

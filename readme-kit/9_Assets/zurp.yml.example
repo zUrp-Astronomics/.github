@@ -58,3 +58,6 @@ posterAlt:
 
 # accent — required; text: a #rrggbb colour — it matches the regular expression `^#[0-9a-fA-F]{6}$`.
 accent:
+
+# icon — optional; text: the image the organisation README shows for the project, by its path in 9_Assets/: the same file as poster, by the norm; written once, never by language.
+# icon:
