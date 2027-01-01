@@ -41,7 +41,7 @@ Welcome to DIY hell. Astro hates you. Arcseconds, frozen fingers, gear priced li
 
 <table>
 <tr>
-<td width="112"><a href="https://zurp-astronomics.github.io/cyclops/"><img src="https://zurp-astronomics.github.io/brand/posters/cyclops.webp" alt="Cyclops poster" width="100"></a></td>
+<td width="112"><a href="https://zurp-astronomics.github.io/cyclops/"><img src="https://zurp-astronomics.github.io/brand/icons/cyclops.webp" alt="Cyclops" width="100"></a></td>
 <td><b><a href="https://zurp-astronomics.github.io/cyclops/">Cyclops</a></b> — An autonomous plate-solving finder: your visual telescope always knows where it points, with no imaging camera and no laptop. <a href="https://github.com/zUrp-Astronomics/Cyclops"><img src="https://img.shields.io/badge/-GitHub-181717?logo=github" alt="GitHub repository"></a><br><sub>Based on diofinder</sub></td>
 </tr>
 <tr>
