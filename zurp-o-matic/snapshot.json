@@ -1,5 +1,5 @@
 {
-  "contract": 15,
+  "contract": 16,
   "source": "github",
   "org": "zUrp-Astronomics",
   "read": "GitHub (zUrp-Astronomics, authenticated)",
@@ -175,7 +175,9 @@
       },
       "posterPath": "9_Assets/basilisk.webp",
       "posterFile": "basilisk.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "berserker",
@@ -263,7 +265,9 @@
       },
       "posterPath": "9_Assets/berserker.webp",
       "posterFile": "berserker.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "cyclops",
@@ -296,7 +300,6 @@
         "en": "Cyclops poster on a worn, chipped cream plate: a hulking mechanical giant in yellow and cream armour bristling with spikes, its single eye a lens with a bladed iris diaphragm and a point of light at its centre, looms in front of the full moon, yellow rays and blueprint sketches of itself, above the slogan “One eye to find them all”."
       },
       "accent": "#fdd302",
-      "icon": "cyclops.webp",
       "repo": "https://github.com/zUrp-Astronomics/Cyclops",
       "release": null,
       "license": {
@@ -310,7 +313,9 @@
       "manual": null,
       "posterPath": "9_Assets/cyclops.webp",
       "posterFile": "cyclops.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": "9_Assets/cyclops.webp",
+      "iconFile": "cyclops.webp"
     },
     {
       "slug": "kaiju",
@@ -380,7 +385,9 @@
       },
       "posterPath": "9_Assets/kaiju.webp",
       "posterFile": "kaiju.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "kraken",
@@ -425,7 +432,9 @@
       "manual": null,
       "posterPath": "9_Assets/kraken.webp",
       "posterFile": "kraken.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "maelstrom",
@@ -513,7 +522,9 @@
       },
       "posterPath": "9_Assets/maelstrom.webp",
       "posterFile": "maelstrom.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "unicorn",
@@ -559,7 +570,9 @@
       "manual": null,
       "posterPath": "9_Assets/unicorn.webp",
       "posterFile": "unicorn.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     },
     {
       "slug": "wraith",
@@ -604,14 +617,26 @@
       "manual": null,
       "posterPath": "9_Assets/wraith.webp",
       "posterFile": "wraith.webp",
-      "readmeImagePath": null
+      "readmeImagePath": null,
+      "iconPath": null,
+      "iconFile": null
     }
   ],
-  "problems": [],
+  "problems": [
+    {
+      "kind": "comparison-impossible",
+      "severity": "notice",
+      "repo": ".github",
+      "release": null,
+      "file": "zurp-o-matic/snapshot.json",
+      "field": null,
+      "message": "the snapshot published (zUrp-Astronomics/.github, zurp-o-matic/snapshot.json): a catalog snapshot of contract 15, this engine compares contract 16 only — comparison impossible, nothing compared"
+    }
+  ],
   "comparison": {
     "repo": "zUrp-Astronomics/.github",
     "file": "zurp-o-matic/snapshot.json",
-    "state": "compared",
-    "products": 8
+    "state": "impossible",
+    "products": null
   }
 }

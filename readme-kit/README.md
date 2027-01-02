@@ -1,7 +1,7 @@
 # Kit README — mode d'emploi
 
 **Date** : 2026-10-03
-**Dernière révision** : 2027-01-01
+**Dernière révision** : 2027-01-02
 **Statut** : généré par `zurp-o-matic/readme-kit.mjs` (dépôt du site) à chaque déploiement — ne pas éditer à la main
 **Référencé par** : `.github/workflows/deploy.yml` du site (job « README de l'org »), `readme-kit/README.md` du site
 
@@ -60,8 +60,10 @@ autre image, une icône à part.
 - **Sans le champ**, la liste montre l'affiche, et rien n'est signalé.
 - **Si l'image manque** — un fichier absent ou illisible, un chemin ou un format refusé, un champ écrit
   par langue —, le produit est publié et la liste montre l'affiche, ou aucune image pour un produit
-  sans affiche. Le rapport du catalogue le signale (§ 9). Le contrôle lancé dans ton dépôt (§ 8), lui,
-  ne voit pas une image d'`icon:` absente ou mal nommée : regarde le rapport.
+  sans affiche. C'est une faute, qui fait échouer le mode strict (§ 9). Le contrôle lancé dans ton dépôt
+  (§ 8) lit cette image et t'en avertit. Le rapport du catalogue le signale aussi : « Icons declared and
+  left out, absent or undecodable » pour un fichier absent ou illisible, « Fields of a sheet left out,
+  ill-formed » pour un chemin ou un format refusé, ou un champ écrit par langue.
 
 ## 2. En-tête et pied de page de README de chaque produit
 
@@ -745,9 +747,8 @@ contrôle, installe le contrôle, ou remets sa ligne telle quelle, comme suit.
 ### Le contrôle, dans la CI de ton dépôt
 
 Le contrôle dit, dans la CI de ton dépôt, ce que le build du site fera de lui, sans attendre ce build.
-À chaque run, il lit ta fiche, les images que nomment `poster:` et `readmeImage:`, ton manuel et tes
-natures avec le code du site, puis compare ton dépôt à ce kit, comme ci-dessus. **Il ne lit pas
-l'image d'`icon:`** (§ 1) : absente, illisible ou mal nommée, seul le rapport du build du site le dit.
+À chaque run, il lit ta fiche, les images que nomment `poster:`, `readmeImage:` et `icon:`, ton manuel
+et tes natures avec le code du site, puis compare ton dépôt à ce kit, comme ci-dessus.
 
 - **Il échoue** quand le build retirerait le produit du site (§ 9, « Ce qui retire un produit du
   site »), en nommant le fichier et le champ.
@@ -794,6 +795,7 @@ Dans l'ordre d'une fiche :
 - **`status`** — **obligatoire** ; `text`, l'un de `wip`, `future`, `released`.
 - **`poster`** — facultatif ; `text`, le chemin d'une image de `9_Assets/` (sans `/` en tête, sans `..`), au format `.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`.
 - **`readmeImage`** — facultatif ; `text` (« the image the header of its README shows in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster »).
+- **`icon`** — facultatif ; `text` (« the image the organisation README shows in its table of projects in place of the poster, by its path in `9_Assets/`, a file of one of the formats of the poster »).
 - **`kinds`** — facultatif ; `list` de `text` (« the natures of the project, each one of `hardware`, `firmware`, `software`, `web`, `custom` — an empty list declares none »).
 - **`custom`** — facultatif ; `text` (« what the project is, the label of the nature `custom`: written when `kinds` holds `custom`, and only then »).
 - **`url`** — facultatif ; `text` (« an https:// URL, the page of the project »).
@@ -805,7 +807,6 @@ Dans l'ordre d'une fiche :
 - **`basedOn`** — facultatif ; `text`.
 - **`posterAlt`** — **attendu** ; `text`.
 - **`accent`** — **attendu** ; `text`, qui suit l'expression régulière `^#[0-9a-fA-F]{6}$` (« a #rrggbb colour »).
-- **`icon`** — facultatif ; `text` (« the image the organisation README shows for the project, by its path in 9_Assets/: the same file as poster, by the norm; written once, never by language »).
 
 - **Obligatoire** : sans lui, il n'y a rien à publier ; absent, vide ou d'un autre type, il retire le
   produit du site (ci-dessous, « Ce qui retire un produit »).
@@ -824,9 +825,9 @@ la dernière release, la licence, le manuel (§ 7).
 
 ### Un champ dans plusieurs langues
 
-Un champ propre au site, sauf `icon`, s'écrit une fois, ou **par langue** : sous le champ, une ligne
-par langue, son étiquette (`fr`, `en`, `pt-BR`, comme les fichiers du manuel) puis sa valeur, du type
-du champ. **C'est la forme à employer** pour un texte du produit, en français et en anglais :
+Un champ propre au site s'écrit une fois, ou **par langue** : sous le champ, une ligne par langue,
+son étiquette (`fr`, `en`, `pt-BR`, comme les fichiers du manuel) puis sa valeur, du type du champ.
+**C'est la forme à employer** pour un texte du produit, en français et en anglais :
 
 ```yaml
 tagline:
@@ -847,7 +848,7 @@ de l'organisation montre l'anglais d'une accroche, ou la première langue écrit
 une fois, sans langue, est montré tel quel à tout lecteur : le site ne devine jamais sa langue. Un champ
 dans une seule langue n'est pas une faute : rien ne signale qu'une traduction manque. Une langue mal
 écrite, ou une valeur d'un autre type, retire le champ, signalé comme tout champ mal formé. Les champs
-du moteur (`name` `section` `status` `poster` `readmeImage` `kinds` `custom` `url` `docs` ) et `icon` s'écrivent une fois.
+du moteur (`name` `section` `status` `poster` `readmeImage` `icon` `kinds` `custom` `url` `docs` ) s'écrivent une fois.
 
 ### Les sections et les statuts
 
@@ -879,8 +880,8 @@ par la casse (`Released` pour `released`) est ramené à la forme de la liste, s
   statut de sa page porte la valeur écrite ; le badge de statut de son README (§ 2) aussi, en gris.
 - **Un champ attendu absent**, ou écrit vide : le produit est publié sans ce champ.
 - **Un champ mal formé** — d'un autre type, un texte vide ou qui ne suit pas son expression
-  régulière, une liste vide, une adresse qui n'est pas `https://`, une affiche ou une image de
-  `readmeImage` hors de `9_Assets/` ou d'un format non admis —, attendu ou facultatif : il
+  régulière, une liste vide, une adresse qui n'est pas `https://`, une affiche, une image de
+  `readmeImage` ou d'`icon` hors de `9_Assets/` ou d'un format non admis —, attendu ou facultatif : il
   est retiré, et le produit est publié sans lui. Un champ obligatoire mal formé, lui, retire le produit (ci-dessous).
 - **Un champ que la fiche n'a pas à porter** — inconnu (une faute de frappe, le champ d'une autre
   organisation) ou que le site déduit (le slug, la release…) — : il est ignoré, le produit est
@@ -896,10 +897,9 @@ par la casse (`Released` pour `released`) est ramené à la forme de la liste, s
 - **L'image de `readmeImage` manque** — un fichier absent, ou des octets qui ne sont pas une image — :
   le produit est publié, et l'en-tête de son README montre l'affiche (§ 2). Rien ne change sur le
   site, qui ne montre jamais cette image. Ne pas déclarer `readmeImage` n'est pas un écart.
-- **L'image d'`icon` ne peut pas être montrée** — un fichier absent, des octets qui ne sont pas une
-  image, un chemin ou un format refusé, un champ écrit par langue — : le produit est publié, et sa
-  ligne du README de l'organisation montre l'affiche (§ 1). C'est un avis, qui ne fait jamais échouer
-  le build, même en mode strict. Ne pas déclarer `icon` n'est pas un écart.
+- **L'image d'`icon` manque** — un fichier absent, ou des octets qui ne sont pas une image — : le
+  produit est publié, et sa ligne du README de l'organisation montre l'affiche (§ 1). C'est une faute :
+  elle fait échouer le mode strict. Ne pas déclarer `icon` n'est pas un écart.
 
 Un champ absent ou retiré n'est affiché nulle part : la page du produit, sa tuile et sa carte
 d'aperçu n'ont rien à sa place. Deux exceptions, des replis du site : sans `accent`, la page et la
@@ -911,12 +911,11 @@ du site, onglet **Actions**), qui nomme le dépôt, la fiche et le champ, la val
 de la liste pour une section ou un statut : « Sections or statuses out of the vocabulary », « Fields
 of a sheet expected and missing », « Fields of a sheet left out, ill-formed », « Fields of a sheet
 ignored, unknown or deduced », « Posters declared and left out, absent or undecodable », « Products
-that declare no poster, optional », « Images of a README header left out », et « Notices of the
-organisation » pour l'image d'`icon`.
+that declare no poster, optional », « Images of a README header left out », et « Icons declared
+and left out, absent or undecodable ».
 **Un avis n'arrête jamais le build** hors du mode strict. Le mode strict est la clé `strict` de la
 configuration du site, publiée telle quelle à <https://raw.githubusercontent.com/zUrp-Astronomics/.github/HEAD/readme-kit/check/zurp-o-matic.yml> : quand elle vaut `true`, chacun de ces écarts,
-sauf un champ ignoré et une affiche non déclarée, fait échouer le build, et rien n'est publié ;
-l'image d'`icon` qui ne peut pas être montrée non plus ne l'arrête pas.
+sauf un champ ignoré et une affiche non déclarée, fait échouer le build, et rien n'est publié.
 
 Une faute de frappe se corrige dans la fiche. Une section, un statut ou un champ que le projet veut
 voir dans la norme se demande, selon la règle qui suit.
