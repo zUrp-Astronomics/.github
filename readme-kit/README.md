@@ -31,10 +31,11 @@ fin, Contents en lecture-écriture sur le seul dépôt `.github`). S'il échoue,
 jeton : expiré, pas encore approuvé par l'organisation, ou branche protégée dans `.github`. Le
 site, lui, est déjà déployé à ce moment-là.
 
-**Où mènent les liens.** Dans la liste des projets, la miniature et le nom mènent tous deux à la page
-du produit sur le site (`https://zurp-astronomics.github.io/<produit>/`). Le petit badge **GitHub** placé après l'accroche, et
-lui seul, mène au dépôt du produit. Dans une section, le produit dont la release
-est la plus récente vient en tête ; les produits sans release suivent, par ordre alphabétique.
+**Où mènent les liens.** Dans la liste des projets, la miniature et le nom mènent tous deux au
+dépôt du produit : ce README se lit sur GitHub. Le petit badge **Website** placé après l'accroche, et
+lui seul, mène à la page du produit sur le site (`https://zurp-astronomics.github.io/<produit>/`). Dans une section, le
+produit dont la release est la plus récente vient en tête ; les produits sans release suivent, par
+ordre alphabétique.
 
 **L'image de chaque projet : `icon:`.** La miniature d'un projet, dans cette liste, est l'image que
 nomme le champ `icon:` de sa fiche. **La norme de l'organisation est d'y nommer l'affiche**, le même
